@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Living room – 10 new designs in 3D</title>
+<title>Living room – 13 designs in 3D</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 :root{--bg:#faf9f5;--card:#ffffff;--neutral:#efece4;--text:#1f1e1c;--text2:#6b6862;--border:rgba(0,0,0,.12);--border-strong:rgba(0,0,0,.25);
@@ -38,8 +38,8 @@ th{font-weight:500;color:var(--text2)}
 </head>
 <body>
 <main>
-<h1>Living room: 10 new designs</h1>
-<p class="sub">Each design is a complete redecoration: its own layout, furniture, colours and shopping list. Use the arrows (or your arrow keys) to switch. Drag to turn the room, scroll or pinch to zoom.</p>
+<h1>Living room: 13 designs</h1>
+<p class="sub">Not sure which sofa, chairs or tables you like? <a href="choose.html">Compare furniture shapes side by side</a> first. Designs 11–13 seat 8 in the lounge using mixed, non-matching pieces. Each design is a complete redecoration: its own layout, furniture, colours and shopping list. Use the arrows (or your arrow keys) to switch. Drag to turn the room, scroll or pinch to zoom.</p>
 <h2 class="sr-only">3D model of a 4.85 by 9 metre living room with an open kitchen, showing ten complete design ideas.</h2>
 <div id="wrap"></div>
 <div class="row">
@@ -79,6 +79,7 @@ th{font-weight:500;color:var(--text2)}
 <li><b>60 / 30 / 10 colour split:</b> about 60% one main colour (walls), 30% a second (big furniture, rug, wood), 10% an accent (cushions, art, one chair).</li>
 <li><b>Light walls in the deep half:</b> daylight only comes from the two windows at one end of a 9 m room. Pale walls bounce it towards the far end.</li>
 <li><b>Repeat each colour at least three times</b>; use at most two or three wood tones.</li>
+<li><b>Mixing pieces that don't match</b> (designs 11–13): keep seat heights within about 5 cm of each other, repeat one colour or material across all of them, vary the shapes, let one piece stand out, and use no more than three fabrics.</li>
 <li><b>Three layers of light:</b> ceiling, lamps, and accent lights; warm white bulbs (2700–3000 K).</li>
 <li><b>Rug size:</b> at least the front legs of every seat on the rug.</li>
 <li><b>Clearances:</b> 90 cm main walks, 60 cm minimum elsewhere; coffee table 40–45 cm from the sofa; 75 cm or more behind dining chairs where people pass.</li>
@@ -90,6 +91,7 @@ th{font-weight:500;color:var(--text2)}
 </div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="furniture.js"></script>
 <script>
 const W=document.getElementById('wrap');
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));W.appendChild(R.domElement);
@@ -143,23 +145,28 @@ const Wf=-Math.PI/2,Ef=Math.PI/2,Nf=Math.PI,Sf=0;
 function G(x,z,f,par){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=f||0;(par||F).add(g);return g}
 function face(x,z,tx,tz){return Math.atan2(tx-x,tz-z)}
 function rug(x,z,w,d,f=0){const g=G(x,z,f);const p=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M.rug);p.rotation.x=-Math.PI/2;p.position.y=0.012;g.add(p)}
-function sofa(x,z,len,f,dep=0.8){const g=G(x,z,f);bx(len,0.42,dep,0,0,0,M.sofa,g);bx(len,0.42,0.18,0,0.42,-dep/2+0.09,M.sofa,g);bx(0.15,0.2,dep,-len/2+0.075,0.42,0,M.sofa,g);bx(0.15,0.2,dep,len/2-0.075,0.42,0,M.sofa,g);
-bx(0.38,0.34,0.13,-len*0.22,0.42,-dep/2+0.25,M.c1,g);bx(0.38,0.34,0.13,len*0.22,0.42,-dep/2+0.25,M.c2,g);return g}
-function sectional(x,z,len,f){const g=sofa(x,z,len,f);bx(0.8,0.42,0.75,len/2-0.4,0,0.775,M.sofa,g);return g}
-function single(x,z,f){const g=G(x,z,f);bx(0.7,0.42,0.8,0,0,0,M.chair,g);bx(0.7,0.45,0.15,0,0.42,-0.325,M.chair,g);bx(0.11,0.2,0.8,0.295,0.42,0,M.chair,g);bx(0.11,0.2,0.8,-0.295,0.42,0,M.chair,g);bx(0.3,0.28,0.12,0,0.42,-0.2,M.c1,g)}
-function chair(x,z,f,par){const g=G(x,z,f,par);bx(0.5,0.05,0.5,0,0.43,0,M.wood,g);bx(0.5,0.42,0.05,0,0.48,-0.225,M.wood,g);[[-0.22,-0.22],[0.22,-0.22],[-0.22,0.22],[0.22,0.22]].forEach(([a,b])=>bx(0.04,0.43,0.04,a,0,b,M.wood,g))}
-function dining(x,z,f,len,dep,per,ends){const g=G(x,z,f);bx(len,0.04,dep,0,0.72,0,M.wood,g);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>bx(0.05,0.72,0.05,a*(len/2-0.08),0,b*(dep/2-0.08),M.wood,g));
+// Most pieces come from furniture.js; each design's kit (KITS) picks the shape, so designs look different.
+let K=KITS[0];const FU=Furn(THREE,M);
+function put(m,x,z,f,par){m.position.set(x,0,z);m.rotation.y=f||0;(par||F).add(m);return m}
+// pc: place one specific piece (for mixed designs), optionally in its own fabric instead of the palette's
+const X={cream:L(0xE8E0D2),olive:L(0x6F7F55),velvet:L(0x3F5A4A),rust:L(0xB4623F),navy:L(0x3E4D63),mustard:L(0xC9A03B)};
+function pc(cat,id,x,z,f,mat,...args){const g=put(FU[cat][id](...args),x,z,f);if(mat)g.traverse(o=>{if(o.isMesh&&(o.material===M.sofa||o.material===M.chair))o.material=mat});return g}
+function sofa(x,z,len,f,dep=0.8){return put(FU.sofa[K.sofa](len,dep+0.1),x,z,f)}
+function sectional(x,z,len,f){const g=sofa(x,z,len,f),h=g.userData.seat||0.48;bx(0.8,h-0.05,0.75,len/2-0.4,0,0.82,M.sofa,g);return g}
+function single(x,z,f){return put(FU.arm[K.arm](),x,z,f)}
+function chair(x,z,f,par){return put(FU.chair[K.chair](),x,z,f,par)}
+function dining(x,z,f,len,dep,per,ends){const g=put(FU.table[K.table==='round'?'leg4':K.table](len,dep),x,z,f);
 const sp=len/Math.max(per,1);for(let i=0;i<per;i++){const a=-len/2+sp*(i+0.5);chair(a,-dep/2-0.3,Sf,g);chair(a,dep/2+0.3,Nf,g)}
 if(ends){chair(-len/2-0.3,0,Ef,g);chair(len/2+0.3,0,Wf,g)}}
-function roundDining(x,z,r,n,a0=0){cy(r,r,0.04,x,0.72,z,M.wood);cy(0.06,0.06,0.72,x,0,z,M.wood);cy(0.28,0.28,0.03,x,0,z,M.wood);
+function roundDining(x,z,r,n,a0=0){put(FU.table.round(r),x,z,0);
 for(let i=0;i<n;i++){const a=a0+i*2*Math.PI/n,cx=x+Math.sin(a)*(r+0.28),cz=z+Math.cos(a)*(r+0.28);chair(cx,cz,face(cx,cz,x,z))}pendant(x,z)}
 function pendant(x,z){cy(0.006,0.006,0.75,x,2.05,z,M.dark);cy(0.12,0.28,0.25,x,1.8,z,M.shade)}
-function coffee(x,z,w,d){bx(w,0.4,d,x,0,z,M.wood)}
-function coffeeR(x,z,r){cy(r,r,0.4,x,0,z,M.wood)}
+function coffee(x,z,w,d){put(FU.coffee[K.coffee](w,d),x,z,0)}
+function coffeeR(x,z,r){put(FU.coffee[K.coffee](2*r,2*r),x,z,0)}
 function sideT(x,z){cy(0.22,0.22,0.5,x,0,z,M.wood)}
 function pouf(x,z,r,m){cy(r,r*0.92,0.42,x,0,z,m||M.c2)}
-function tvOn(x,z,f,len){const g=G(x,z,f);bx(len,0.45,0.42,0,0,0,M.wood,g);bx(1.45,0.84,0.05,0,0.62,-0.12,M.dark,g)}
-function cab(x,z,f,len,h=0.8,d=0.45){const g=G(x,z,f);bx(len,h,d,0,0,0,M.wood,g);cy(0.07,0.09,0.3,-len/4,h,0,M.pot,g)}
+function tvOn(x,z,f,len){const g=put(FU.store[K.store](len,0.5,0.42),x,z,f);bx(1.45,0.84,0.05,0,0.62,-0.12,M.dark,g)}
+function cab(x,z,f,len,h=0.8,d=0.45){const g=put(FU.store[K.store](len,h,d),x,z,f);cy(0.07,0.09,0.3,-len/4,h,0,M.pot,g)}
 function shelf(x,z,f,len,h,d=0.35){const g=G(x,z,f);bx(len,h,0.02,0,0,-d/2+0.01,M.wood,g);bx(0.03,h,d,-len/2,0,0,M.wood,g);bx(0.03,h,d,len/2,0,0,M.wood,g);
 for(let y=0,r=0;y<h;y+=0.38,r++){bx(len,0.025,d,0,y,0,M.wood,g);if(y+0.3<h)for(let k=0;k<len/0.5-1;k++)if((k+r)%3)bx(0.3,0.26,d-0.08,-len/2+0.3+k*0.5,y+0.025,0.02,(k%2)?M.book1:M.book2,g)}}
 function desk(x,z,f,len){const g=G(x,z,f);bx(len,0.04,0.7,0,0.72,0,M.wood,g);bx(0.04,0.72,0.66,-len/2+0.04,0,0,M.wood,g);bx(0.04,0.72,0.66,len/2-0.04,0,0,M.wood,g);bx(0.55,0.33,0.02,0,0.8,-0.2,M.dark,g)}
@@ -278,12 +285,42 @@ sw:[['#D9D7D2','Concrete grey','60% walls'],['#5E4B3C','Smoked oak','30% wood'],
 buy:[['Dining table 180 × 90 cm and 6 chairs','$$','Second-hand'],['3-seat sofa 240 cm','$$','200 cm sofa'],['Steel and wood shelving 180 cm, fixed to the wall','$$','Plain metal shelving'],['Storage bench 280 cm for the recess','$$','Two low cabinets with cushions'],['Large TV (about 75") and a 160 cm unit','$$$','Projector and a pull-down screen'],['Round coffee table 70 cm','$','Pouf']],
 light:'Black metal pendants over the table, a tripod floor lamp by the sofa, and warm 2200–2700 K bulbs so the grey does not feel cold.',
 b(){dining(2.3,2.4,Ef,1.8,0.9,3);pendant(2.3,1.95);pendant(2.3,2.85);shelf(4.67,3.9,Wf,1.8,2.2);
-sofa(4.4,6.5,2.4,Wf);coffeeR(3.2,6.5,0.35);tvOn(0.21,6.5,Ef,1.6);lamp(4.55,5.0);bench(3.25,DEP-0.25,2.8,Nf,0.5);plant(4.55,8.0);plant(2.0,8.0,0.8)}}
+sofa(4.4,6.5,2.4,Wf);coffeeR(3.2,6.5,0.35);tvOn(0.21,6.5,Ef,1.6);lamp(4.55,5.0);bench(3.25,DEP-0.25,2.8,Nf,0.5);plant(4.55,8.0);plant(2.0,8.0,0.8)}},
+{n:'11. Mixed eight around the fire',fit:OK,pal:P.warm,
+idea:'Two different 3-seat sofas and two different armchairs form a U facing the TV, with the fireplace beside it. 8 seats. The table sits in the recess.',
+why:'Mixing looks planned when something ties it together. Here all seats are about the same height, every piece picks up the warm white and oak, and the shapes and fabrics change: one straight sofa, one soft one, a round chair and a tall wingback.',
+t:'A mixed set takes more planning than buying one matching set. Bring fabric samples home and look at them together in daylight before buying.',
+sw:[['#E8E0D2','Cream sofa','straight'],['#6F7F55','Olive sofa','soft'],['#B4623F','Rust chair','round'],['#3E4D63','Navy chair','wingback']],
+buy:[['Straight-arm 3-seat sofa, cream, about 220 cm','$$','Any simple 3-seater with removable covers'],['Relaxed 3-seat sofa in olive, about 220 cm','$$','Same sofa as above with an olive cover'],['Barrel chair in rust','$$','Rust throw over a small second-hand armchair'],['Wingback chair in navy','$$','Second-hand wingback, re-covered'],['Large upholstered ottoman with a tray','$$','Two poufs and a tray'],['Wool rug about 280 × 240 cm','$$','Jute rug']],
+light:'A floor lamp behind the cream sofa, a reading lamp by the wingback, and two pendants over the table. Warm white 2700 K.',
+b(){tvOn(2.0,0.21,Sf,1.3);rug(2.85,2.75,2.8,2.4);pc('sofa','track',2.4,4.3,Nf,X.cream,2.2,0.9);pc('sofa','slip',4.35,2.5,Wf,X.olive,2.2,0.95);
+pc('arm','barrel',1.6,1.95,Ef,X.rust);pc('arm','wing',1.6,3.0,Ef,X.navy);pc('coffee','ottoman',2.85,2.75,0,null,1.2,0.8);lamp(3.75,4.6);plant(4.5,0.5);
+dining(3.1,7.55,0,1.8,0.9,3);pendant(2.65,7.55);pendant(3.55,7.55);cab(4.62,5.9,Wf,1.4);bench(0.25,6.2,1.2,Ef,0.4)}},
+{n:'12. Facing sofas for eight',fit:OK,pal:P.classic,
+idea:'A green velvet rolled-arm sofa faces a plain cream sofa, with two small different armchairs closing the square. The TV sits in the recess. The table stays by the kitchen.',
+why:'Two sofas that do not match look intentional when they are the same length and face each other. The velvet one is the standout piece; the cream one stays quiet so the room does not get busy.',
+t:'The sofas see the TV from the side; best for a family that talks more than it watches.',
+sw:[['#3F5A4A','Green velvet sofa','standout'],['#E8E0D2','Cream sofa','quiet'],['#B4623F','Rust chair','round'],['#3E4D63','Navy chair','armless']],
+buy:[['Rolled-arm 3-seat sofa in green velvet, about 220 cm','$$$','Second-hand rolled-arm sofa, re-covered'],['Straight-arm 3-seat sofa in cream, about 220 cm','$$','Any plain 3-seater'],['Barrel chair in rust','$$','Small armchair with a rust throw'],['Armless slipper chair in navy','$','Upholstered dining chair'],['Oval coffee table about 120 × 70 cm','$$','Stone-look oval in resin'],['TV unit 160 cm for the recess wall','$','Wall bracket and a shelf']],
+light:'Two matching table lamps on the sideboard, a floor lamp between the armchairs, and pendants over the kitchen table.',
+b(){dining(2.1,2.7,0,1.8,0.9,3);pendant(1.65,2.7);pendant(2.55,2.7);cab(2.05,0.23,Sf,1.2);plant(4.5,0.5);
+rug(3.15,6.6,2.6,2.6);pc('sofa','chester',2.0,6.6,Ef,X.velvet,2.2,0.9);pc('sofa','track',4.35,6.6,Wf,X.cream,2.2,0.9);pc('coffee','oval',3.17,6.6,0,null,0.7,1.2);
+pc('arm','barrel',2.7,5.05,Sf,X.rust);pc('arm','slipper',3.65,5.05,Sf,X.navy);tvOn(3.25,DEP-0.21,Nf,1.6);lamp(4.55,5.05);entry(5.6)}},
+{n:'13. Modular corner for eight',fit:OK,pal:P.earth,
+idea:'A low modular sofa wraps the recess corner (5 seats). A rattan bowl chair, a leather sling chair and a rust pouf make it 8. The TV hangs on the left wall.',
+why:'Modular blocks can be arranged into an L that fits the recess exactly. The extra seats are deliberately different, light pieces, so the corner does not look like one heavy block.',
+t:'Low seats (about 38–45 cm) are less easy for older visitors; the sling chair is the hardest to get out of.',
+sw:[['#D8C7AE','Sand modular sofa','5 seats'],['#C9A86A','Rattan chair','texture'],['#6B4A32','Leather sling','contrast'],['#B4623F','Rust pouf','accent']],
+buy:[['Low modular sofa, 5 blocks for an L about 280 + 190 cm','$$$','3-seat sofa plus a 2-seat sofa in the same fabric'],['Round rattan bowl chair','$','Second-hand'],['Leather sling chair','$$','Canvas sling chair'],['Rust pouf','$','Floor cushion'],['Round coffee table about 90 cm','$','Large tray on a stool'],['TV unit 160 cm for the left wall','$$','Wall bracket and a shelf']],
+light:'Woven pendants over the table, a floor lamp in the far corner of the sofa, and a lamp beside the rattan chair.',
+b(){dining(2.3,2.4,Ef,1.8,0.9,3);pendant(2.3,1.95);pendant(2.3,2.85);shelf(4.67,3.9,Wf,1.8,2.2);
+rug(3.1,7.0,2.8,2.4);pc('sofa','low',3.25,8.45,Nf,null,2.8,1.0);pc('sofa','low',4.3,6.85,Wf,null,1.9,1.0);pc('coffee','round',2.9,7.0,0,null,0.9,0.9);
+pc('arm','rattan',2.2,5.75,face(2.2,5.75,3.0,7.2),null);pc('arm','sling',3.3,5.6,face(3.3,5.6,3.0,7.2),null);pouf(1.95,7.4,0.25,X.rust);tvOn(0.21,6.6,Ef,1.6);lamp(4.6,5.2);plant(4.55,5.6)}}
 ];
 function applyPal(p){Object.keys(p).forEach(k=>{if(k!=='rug'&&M[k])M[k].color.set(p[k])});M.feat.color.set(p.feat||p.wall);
 if(M.rug.map)M.rug.map.dispose();M.rug.map=rugTex(p.rug[0],p.rug[1]);M.rug.needsUpdate=true}
 let cur=0,dirty=true;
-function show(i){cur=(i+D.length)%D.length;S.remove(F);F=new THREE.Group();S.add(F);const d=D[cur];d.b();applyPal(d.pal);
+function show(i){cur=(i+D.length)%D.length;S.remove(F);F=new THREE.Group();S.add(F);const d=D[cur];K=KITS[cur];d.b();applyPal(d.pal);
 const $=id=>document.getElementById(id);
 $('count').textContent=(cur+1)+' / '+D.length;$('name').textContent=d.n;$('idea').textContent=d.idea;$('why').textContent=d.why;$('tr').textContent=d.t;$('light').textContent=d.light;
 const f=$('fit');f.textContent=d.fit===OK?'Fits well':'Tight';f.style.background=d.fit===OK?'var(--ok-bg)':'var(--warn-bg)';f.style.color=d.fit===OK?'var(--ok-text)':'var(--warn-text)';

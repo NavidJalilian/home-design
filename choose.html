@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furniture chooser – pick what you like</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{--bg:#faf9f5;--card:#ffffff;--neutral:#efece4;--text:#1f1e1c;--text2:#6b6862;--border:rgba(0,0,0,.12);--border-strong:rgba(0,0,0,.25);--accent:#b4623f;--accent-bg:#f6e5dc}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1b;--card:#262624;--neutral:#2c2b29;--text:#ecebe7;--text2:#a5a29b;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.25);--accent:#e0906b;--accent-bg:#3d261b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+main{max-width:900px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:24px;font-weight:500;margin:0 0 6px}
+h2{font-size:17px;font-weight:500;margin:0 0 4px}
+.sub{color:var(--text2);margin:0 0 16px;font-size:15px}
+a{color:inherit}
+#wrap{position:relative;width:100%;height:min(52vh,440px);touch-action:none;cursor:grab;border-radius:12px;overflow:hidden;background:var(--neutral)}
+#wrap:active{cursor:grabbing}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+button{font:inherit;font-size:14px;color:var(--text);background:transparent;border:1px solid var(--border-strong);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--neutral)}
+button:focus-visible{outline:2px solid #378add;outline-offset:2px}
+button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.opt{display:inline-flex;align-items:center;gap:6px}
+.opt .ti-heart-filled{color:var(--accent)}
+button[aria-pressed="true"] .ti-heart-filled{color:var(--accent-bg)}
+.sw{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid var(--border-strong)}
+.sw[aria-pressed="true"]{outline:2px solid var(--text);outline-offset:2px}
+.lbl{color:var(--text2);font-size:13px;min-width:56px}
+.card{margin-top:16px;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:15px}
+.card p{margin:4px 0 0}
+#like[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill{font-size:12px;padding:2px 9px;border-radius:8px;background:var(--neutral);color:var(--text2);margin-left:6px}
+ul{margin:6px 0 0;padding-left:20px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<p style="margin:0 0 8px;font-size:14px"><a href="index.html">← Back to the room designs</a></p>
+<h1>Find the furniture you like</h1>
+<p class="sub">Pick a type of furniture, then click through the shapes. All options stand side by side in 3D, on a 50 cm grid, so you can compare size and look. Press the heart on the ones you like; your shortlist at the bottom suggests the room design that fits your taste.</p>
+<div class="row" id="cats" role="group" aria-label="Furniture type"></div>
+<h2 class="sr-only">3D line-up of the furniture options</h2>
+<div id="wrap" style="margin-top:12px"></div>
+<div class="row" id="opts" role="group" aria-label="Options"></div>
+<div class="row"><span class="lbl">Fabric</span><span id="fab" style="display:flex;gap:8px"></span><span class="lbl" style="margin-left:16px">Wood</span><span id="wood" style="display:flex;gap:8px"></span></div>
+<div class="card">
+<div style="display:flex;align-items:flex-start;gap:12px"><div style="flex:1"><h2 id="o_name"></h2><p id="o_look" style="color:var(--text2)"></p></div>
+<button id="like" aria-pressed="false"><i class="ti ti-heart" aria-hidden="true"></i> <span>I like this</span></button></div>
+<p><b style="font-weight:500">Good for:</b> <span id="o_good"></span></p>
+<p><b style="font-weight:500">Watch out:</b> <span id="o_watch"></span></p>
+<p><b style="font-weight:500">Size in your room:</b> <span id="o_size"></span></p>
+<p><b style="font-weight:500">Cost:</b> <span id="o_cost"></span> <span style="color:var(--text2);font-size:13px">(estimate: $ low, $$ medium, $$$ high)</span></p>
+<p><b style="font-weight:500">Used in room designs:</b> <span id="o_used"></span></p>
+</div>
+<div class="card">
+<h2>Your shortlist</h2>
+<div id="short"></div>
+<p id="match" style="margin-top:10px"></p>
+<p style="margin-top:10px"><button id="clear">Clear shortlist</button></p>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="furniture.js"></script>
+<script>
+const CATS=[
+{key:'sofa',label:'Sofa',gap:3.0,dist:4.6,items:[
+{id:'track',n:'Track-arm modern',look:'Straight, slim square arms and thin metal legs. Clean and tidy.',good:'Looks small for how many it seats; easy to clean under.',watch:'Thin, firm arms are not great to lean on or nap against.',size:'About 220 × 90 cm. Fits facing the fireplace wall or at the deep end with room to spare.',cost:'$$'},
+{id:'mid',n:'Mid-century',look:'Low back in three cushions, tapered wooden legs.',good:'Looks light and shows floor underneath, so the room feels bigger.',watch:'Lower back means less head support on long film nights.',size:'About 210 × 85 cm.',cost:'$$'},
+{id:'curved',n:'Curved',look:'One long curve, no straight lines.',good:'People sit slightly facing each other: great for talking around the fireplace.',watch:'Cannot go flat against a wall; needs space all around.',size:'About 230 cm wide and 90 cm deep plus the bow. Only works floating in the room.',cost:'$$$'},
+{id:'chester',n:'Classic rolled-arm',look:'Rolled arms and back at the same height, buttoned back, short turned feet.',good:'Timeless and formal; very sturdy.',watch:'Upright seat; the high arms make it look heavy.',size:'About 210 × 90 cm.',cost:'$$$'},
+{id:'low',n:'Low, deep modular',look:'Floor-hugging blocks, big loose back pillows, no arms.',good:'Very deep, best for lounging and naps; the blocks can be rearranged.',watch:'Low seat (about 38 cm) is hard for older visitors to get up from.',size:'About 240 × 105 cm.',cost:'$$$'},
+{id:'slip',n:'Relaxed slipcover',look:'Soft rolled arms, skirt to the floor, loose cushions.',good:'Comfortable and forgiving; covers come off to wash.',watch:'Looks casual and a bit rumpled by design.',size:'About 220 × 95 cm.',cost:'$$'}]},
+{key:'arm',label:'Armchair',gap:1.6,dist:2.9,items:[
+{id:'wing',n:'Wingback',look:'Tall back with side "wings".',good:'Head support; a cosy reading chair by the fire.',watch:'The tall back blocks views if it stands in the middle of the room.',size:'About 80 × 85 cm, 110 cm tall.',cost:'$$'},
+{id:'barrel',n:'Barrel',look:'Rounded back that wraps around you.',good:'Looks good from every side, so it can stand in the open.',watch:'Arms are part of the back, so less elbow room.',size:'About 85 cm round.',cost:'$$'},
+{id:'lounge',n:'Lounge chair and footstool',look:'Wood shell, leather cushions, swivel base, matching footstool.',good:'The most comfortable chair for reading or TV.',watch:'Big footprint with the stool: about 80 × 160 cm.',size:'About 80 × 160 cm with the stool.',cost:'$$$'},
+{id:'slipper',n:'Slipper chair',look:'Armless, low and upright.',good:'Small and light to move; a good extra seat.',watch:'Not for long sitting; no arms.',size:'About 62 × 70 cm.',cost:'$'},
+{id:'rattan',n:'Round rattan bowl',look:'Woven bowl seat on a ring base with a big cushion.',good:'Light, relaxed and natural; lovely by the windows with plants.',watch:'Hard to get out of; rattan can snag clothes.',size:'About 110 cm wide.',cost:'$'},
+{id:'sling',n:'Sling chair',look:'Wooden frame with a leather or canvas sling seat.',good:'Very light-looking; a leather sling gets better with age.',watch:'Low and reclined; not for older guests.',size:'About 65 × 75 cm.',cost:'$$'}]},
+{key:'coffee',label:'Coffee table',gap:1.8,dist:2.8,items:[
+{id:'rect',n:'Wood rectangle with shelf',look:'Plain wooden table with a lower shelf.',good:'Most surface, plus a shelf for books and remotes.',watch:'Sharp corners if there are small children.',size:'About 110 × 60 cm.',cost:'$'},
+{id:'round',n:'Round pedestal',look:'Round top on a single base.',good:'No corners and easy to walk around; best between several seats.',watch:'Less surface than a rectangle.',size:'About 90 cm across.',cost:'$$'},
+{id:'oval',n:'Oval stone',look:'Soft oval top on a solid base, in stone or stone-look.',good:'Lots of surface with a soft shape; very solid.',watch:'Heavy to move; real stone can stain, so it must be sealed.',size:'About 120 × 70 cm.',cost:'$$$'},
+{id:'nest',n:'Nesting pair',look:'Two round tables at two heights.',good:'Pull them apart when guests come.',watch:'Thin legs; less sturdy than one table.',size:'About 90 cm plus 60 cm.',cost:'$'},
+{id:'ottoman',n:'Ottoman with tray',look:'Upholstered block with a wooden tray on top.',good:'Footrest, extra seat and table in one; soft edges.',watch:'Needs the tray for drinks; fabric gets dirty.',size:'About 100 × 70 cm.',cost:'$$'},
+{id:'glass',n:'Glass and metal',look:'Thin metal frame with glass top and shelf.',good:'Almost invisible, so the seating area stays open and light.',watch:'Shows fingerprints and dust; risky with small children.',size:'About 110 × 60 cm.',cost:'$$'}]},
+{key:'table',label:'Dining table',gap:2.6,dist:4.4,items:[
+{id:'leg4',n:'Four-leg rectangle',look:'Classic table with a leg at each corner.',good:'Easy to seat 6; the easiest kind to find second-hand.',watch:'Corner legs limit chairs at the ends.',size:'About 180 × 90 cm.',cost:'$$'},
+{id:'trestle',n:'Trestle',look:'Two end frames joined by a beam.',good:'Sides are completely free for benches or extra chairs.',watch:'The feet get in the way of people sitting at the very ends.',size:'About 180 × 90 cm.',cost:'$$'},
+{id:'pedestal',n:'Double pedestal',look:'Two central columns, no legs at the corners.',good:'Squeeze in extra chairs anywhere around it.',watch:'Heavy; needs a solid base so it does not wobble.',size:'About 180 × 90 cm.',cost:'$$$'},
+{id:'oval',n:'Oval',look:'Rounded ends on slim angled legs.',good:'Softer shape, easier to walk around in a busy room.',watch:'Less room at the ends than a rectangle the same size.',size:'About 180 × 90 cm.',cost:'$$'},
+{id:'extend',n:'Extendable',look:'Rectangle with a pull-out middle leaf (shown lighter).',good:'Small day to day, long for guests.',watch:'The mechanism can loosen over time; the leaf needs storing.',size:'About 180 cm, opening to 240 cm.',cost:'$$–$$$'},
+{id:'round',n:'Round pedestal',look:'Round top on one central stem.',good:'Everyone sees and talks to everyone; great for 4–6.',watch:'Above 120 cm across, the middle is hard to reach.',size:'About 120 cm across.',cost:'$$'}]},
+{key:'chair',label:'Dining chair',gap:1.0,dist:2.2,items:[
+{id:'spindle',n:'Spindle back',look:'Wooden seat with a back of thin rods.',good:'Light, strong and timeless; easy to wipe.',watch:'Hard seat; add cushions for long dinners.',size:'About 46 × 44 cm.',cost:'$$'},
+{id:'uphol',n:'Upholstered',look:'Padded seat and back in fabric.',good:'Most comfortable for long meals.',watch:'Fabric stains; choose wipeable or performance fabric.',size:'About 48 × 50 cm.',cost:'$$'},
+{id:'cane',n:'Cane back',look:'Wood frame with woven cane seat and back.',good:'Airy look; stays cool in summer.',watch:'Cane can tear with heavy use.',size:'About 46 × 46 cm.',cost:'$$'},
+{id:'cafe',n:'Metal café',look:'Thin metal legs, round seat, hoop back.',good:'Slim, cheap and very durable.',watch:'Small and hard; cold to touch.',size:'About 42 × 42 cm.',cost:'$'},
+{id:'shell',n:'Curved wood back',look:'A curved wooden back rail that hugs you.',good:'Comfortable back, and looks good from behind (it matters in an open room).',watch:'Curved backs take a little more space.',size:'About 46 × 44 cm.',cost:'$$'},
+{id:'armdin',n:'Dining armchair',look:'Small padded chair with a wrap-around back.',good:'Very comfortable; great at the table ends.',watch:'Wider (about 56 cm), so fewer fit; needs a longer table.',size:'About 56 × 54 cm.',cost:'$$$'}]},
+{key:'store',label:'TV & storage',gap:2.6,dist:4.2,items:[
+{id:'credenza',n:'Low credenza on legs',look:'Long low cabinet with doors, on slim legs.',good:'Lots of closed storage with the TV on top; legs keep it light.',watch:'Dust gathers underneath.',size:'About 180 × 45 cm, 60 cm high.',cost:'$$'},
+{id:'floating',n:'Wall-hung (floating)',look:'Slim unit fixed to the wall, floor clear underneath.',good:'Very minimal and easy to clean around.',watch:'Needs a strong wall and proper fixings; holds less.',size:'About 180 × 40 cm.',cost:'$$'},
+{id:'rattan',n:'Woven-front sideboard',look:'Cabinet with woven cane door fronts.',good:'Warm texture; air flows through for electronics.',watch:'Woven fronts can snag and collect dust.',size:'About 180 × 45 cm, 70 cm high.',cost:'$$'},
+{id:'open',n:'Low open shelf',look:'Open shelves for books and baskets.',good:'Cheapest; everything within reach.',watch:'Everything is on show and needs tidying.',size:'About 180 × 40 cm.',cost:'$'},
+{id:'tall',n:'Tall bookcase',look:'Floor-to-ceiling-style shelves.',good:'Most storage for the floor space it uses.',watch:'Must be screwed to the wall (earthquakes).',size:'About 160 × 35 cm, 200 cm high.',cost:'$'},
+{id:'wall',n:'Built-in media wall',look:'One wall of cupboards with a TV niche.',good:'Hides TV, cables, books and clutter in one place.',watch:'Costly and permanent; needs a carpenter, and an electrician for sockets.',size:'About 240 × 40 cm, full height.',cost:'$$$'}]}
+];
+const FAB=[['#D9CFBF','Oatmeal'],['#CFCBC4','Light grey'],['#8E9A6B','Olive'],['#3E4D63','Navy'],['#B4623F','Rust'],['#6E6C68','Charcoal']];
+const WOOD=[['#C49A6C','Light oak'],['#7B5236','Walnut'],['#2E2E2E','Black']];
+
+// ---- 3D viewer ----
+const W=document.getElementById('wrap');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));W.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,0.05,100);
+S.add(new THREE.HemisphereLight(0xffffff,0xb8a690,0.75));const sun=new THREE.DirectionalLight(0xfff4e0,0.6);sun.position.set(3,6,8);S.add(sun);const fl=new THREE.DirectionalLight(0xffffff,0.25);fl.position.set(-4,5,-3);S.add(fl);
+const L=c=>new THREE.MeshLambertMaterial({color:c});
+const M={sofa:L(0xD9CFBF),chair:L(0xD9CFBF),wood:L(0xC49A6C),metal:L(0x2E2E2E),dark:L(0x1d1d1d),c1:L(0x8E9A6B),c2:L(0xD8C3A5),stone:L(0xDDD6CA),book1:L(0x8E6E53),book2:L(0x7F927A)};
+const FU=Furn(THREE,M);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,20),L(0xE4DCCD));floor.rotation.x=-Math.PI/2;floor.position.set(8,0,0);S.add(floor);
+const grid=new THREE.GridHelper(60,120,0xb9ab95,0xcfc4b2);grid.position.set(8,0.002,0);S.add(grid);
+const ring=new THREE.Mesh(new THREE.RingGeometry(0.55,0.62,48),new THREE.MeshBasicMaterial({color:0xb4623f}));ring.rotation.x=-Math.PI/2;ring.position.y=0.004;S.add(ring);
+let line=new THREE.Group();S.add(line);
+const T=new THREE.Vector3(),goal=new THREE.Vector3();let th=0.55,ph=1.1,r=4.5,rGoal=4.5,dirty=true;
+function cam(){C.position.set(T.x+r*Math.sin(ph)*Math.sin(th),T.y+r*Math.cos(ph),T.z+r*Math.sin(ph)*Math.cos(th));C.lookAt(T);dirty=true}
+function size(){R.setSize(W.clientWidth,W.clientHeight);C.aspect=W.clientWidth/W.clientHeight;C.updateProjectionMatrix();dirty=true}
+new ResizeObserver(size).observe(W);size();
+const pts=new Map();
+W.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});W.setPointerCapture(e.pointerId)});
+W.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+if(pts.size===2){const o=[...pts.entries()].find(([k])=>k!==e.pointerId)[1];const d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);if(d0>0){rGoal=r=Math.min(14,Math.max(1.2,r*d0/d1));cam()}}
+else{th-=(e.clientX-p.x)*0.008;ph=Math.min(1.5,Math.max(0.15,ph-(e.clientY-p.y)*0.008));cam()}pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+['pointerup','pointercancel'].forEach(t=>W.addEventListener(t,e=>pts.delete(e.pointerId)));
+W.addEventListener('wheel',e=>{e.preventDefault();rGoal=r=Math.min(14,Math.max(1.2,r*(1+e.deltaY*0.001)));cam()},{passive:false});
+(function loop(){if(T.distanceTo(goal)>0.002||Math.abs(r-rGoal)>0.002){T.lerp(goal,0.12);r+=(rGoal-r)*0.12;cam()}if(dirty){R.render(S,C);dirty=false}requestAnimationFrame(loop)})();
+
+// ---- state and UI ----
+const KEY='home-design-likes';
+let likes;try{likes=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){likes={}}
+const isLiked=(c,id)=>(likes[c]||[]).includes(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(likes))}catch(e){}}
+let cat=0,sel=0;const $=id=>document.getElementById(id);
+function el(tag,props,...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+function makeModel(c,id){if(c.key==='table'&&id==='round')return FU.table.round(0.6);return FU[c.key][id]()}
+function showCat(i){cat=i;sel=0;S.remove(line);line=new THREE.Group();S.add(line);const c=CATS[cat];
+c.items.forEach((it,k)=>{const m=makeModel(c,it.id);m.position.x=k*c.gap;line.add(m)});
+ring.scale.setScalar(c.gap/2.6*1.6);
+$('cats').replaceChildren(...CATS.map((cc,k)=>el('button',{textContent:cc.label,onclick:()=>showCat(k),ariaPressed:String(k===cat)})));
+[...$('cats').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===cat)));
+rGoal=c.dist;showSel(0)}
+function showSel(k){const c=CATS[cat];sel=(k+c.items.length)%c.items.length;const it=c.items[sel];
+goal.set(sel*c.gap,0.45,0);ring.position.x=sel*c.gap;dirty=true;
+$('opts').replaceChildren(...c.items.map((o,j)=>{const b=el('button',{className:'opt',onclick:()=>showSel(j)},String(j+1)+'. '+o.n);if(isLiked(c.key,o.id))b.prepend(el('i',{className:'ti ti-heart-filled',ariaHidden:'true'}));b.setAttribute('aria-pressed',String(j===sel));return b}));
+$('o_name').textContent=(sel+1)+'. '+it.n;$('o_look').textContent=it.look;$('o_good').textContent=it.good;$('o_watch').textContent=it.watch;$('o_size').textContent=it.size;$('o_cost').textContent=it.cost;
+const used=KITS.map((k,i)=>({k,i})).filter(x=>[].concat(x.k[c.key]).includes(it.id));
+$('o_used').replaceChildren(...(used.length?used.flatMap((x,j)=>[j?', ':'',el('a',{href:'index.html#'+(x.i+1),textContent:(x.i+1)+'. '+x.k.n})]):['none of them yet']));
+const on=isLiked(c.key,it.id),lb=$('like');lb.setAttribute('aria-pressed',String(on));lb.querySelector('i').className='ti '+(on?'ti-heart-filled':'ti-heart');lb.querySelector('span').textContent=on?'On your shortlist':'I like this';
+renderShort()}
+$('like').onclick=()=>{const c=CATS[cat],id=c.items[sel].id,a=likes[c.key]||[];likes[c.key]=a.includes(id)?a.filter(x=>x!==id):a.concat(id);save();showSel(sel)};
+$('clear').onclick=()=>{likes={};save();showSel(sel)};
+function renderShort(){const parts=CATS.filter(c=>(likes[c.key]||[]).length).map(c=>el('li',{},el('b',{style:'font-weight:500',textContent:c.label+': '}),(likes[c.key]).map(id=>c.items.find(x=>x.id===id).n).join(', ')));
+$('short').replaceChildren(parts.length?el('ul',{},...parts):el('p',{style:'color:var(--text2)',textContent:'Nothing yet. Press "I like this" on the pieces you like.'}));
+const scored=KITS.map((k,i)=>({i,n:k.n,s:CATS.reduce((a,c)=>a+([].concat(k[c.key]).some(id=>(likes[c.key]||[]).includes(id))?1:0),0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+if(!scored.length){$('match').textContent='';return}
+const top=scored.filter(x=>x.s===scored[0].s);
+$('match').replaceChildren('Closest room design: ',...top.flatMap((x,j)=>[j?' or ':'',el('a',{href:'index.html#'+(x.i+1),textContent:(x.i+1)+'. '+x.n})]),' (uses '+top[0].s+' of your liked pieces). Pieces can be swapped between designs.')}
+function swatches(id,list,mats){$(id).replaceChildren(...list.map(([h,n],k)=>{const b=el('button',{className:'sw',title:n,ariaLabel:n});b.style.background=h;b.setAttribute('aria-pressed',String(k===0));
+b.onclick=()=>{mats.forEach(m=>M[m].color.set(h));[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));dirty=true};return b}))}
+swatches('fab',FAB,['sofa','chair']);swatches('wood',WOOD,['wood']);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')showSel(sel+1);if(e.key==='ArrowLeft')showSel(sel-1)});
+showCat(0);T.copy(goal);r=rGoal;cam();
+</script>
+</body>
+</html>
