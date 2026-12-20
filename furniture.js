@@ -20,7 +20,10 @@ window.KITS=[
 {n:'Mixed eight around the fire',sofa:['track','slip'],arm:['barrel','wing'],coffee:'ottoman',table:'leg4',chair:'spindle',store:'credenza'},
 {n:'Facing sofas for eight',sofa:['chester','track'],arm:['barrel','slipper'],coffee:'oval',table:'leg4',chair:'uphol',store:'credenza'},
 {n:'Modular corner for eight',sofa:'low',arm:['rattan','sling'],coffee:'round',table:'trestle',chair:'cane',store:'credenza'},
-{n:'Feng shui',sofa:'slip',arm:'barrel',coffee:'round',table:'round',chair:'uphol',store:'credenza'}
+{n:'Feng shui',sofa:'slip',arm:'barrel',coffee:'round',table:'round',chair:'uphol',store:'credenza'},
+{n:'TV on the right wall',sofa:'slip',arm:'barrel',coffee:'round',table:'round',chair:'uphol',store:'credenza'},
+{n:'L-sofa facing the TV',sofa:'track',arm:'barrel',coffee:'round',table:'round',chair:'cane',store:'credenza'},
+{n:'TV on the far wall',sofa:'slip',arm:'barrel',coffee:'round',table:'round',chair:'uphol',store:'credenza'}
 ];
 
 window.Furn=function(THREE,M){

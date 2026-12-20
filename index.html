@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Living room – 14 designs in 3D</title>
+<title>Living room – 17 designs in 3D</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 :root{--bg:#faf9f5;--card:#ffffff;--neutral:#efece4;--text:#1f1e1c;--text2:#6b6862;--border:rgba(0,0,0,.12);--border-strong:rgba(0,0,0,.25);
@@ -47,13 +47,13 @@ th{font-weight:500;color:var(--text2)}
 </head>
 <body>
 <main>
-<h1>Living room: 14 designs</h1>
-<p class="sub">Not sure which sofa, chairs or tables you like? <a href="choose.html">Compare furniture shapes side by side</a> first. Designs 11–13 seat 8 in the lounge using mixed, non-matching pieces. Design 14 follows feng shui throughout. Not sure which is best? Each design has a score card, and <a href="#judge">the comparison at the bottom</a> ranks all of them by what matters to you. Each design is a complete redecoration: its own layout, furniture, colours and shopping list. Use the arrows (or your arrow keys) to switch. Drag to turn the room, scroll or pinch to zoom.</p>
-<h2 class="sr-only">3D model of a 4.85 by 9 metre living room with an open kitchen, showing fourteen complete design ideas.</h2>
+<h1>Living room: 17 designs</h1>
+<p class="sub">Not sure which sofa, chairs or tables you like? <a href="choose.html">Compare furniture shapes side by side</a> first. Designs 11–13 seat 8 in the lounge using mixed, non-matching pieces. Design 14 follows feng shui throughout. Designs 15–17 are made for your wishes: a 3-seater (or the long side of an L) faces the TV, the TV can be seen from the kitchen, the table stays by the kitchen, 8 seats, and feng shui rules. Not sure which is best? Each design has a score card, and <a href="#judge">the comparison at the bottom</a> ranks all of them by what matters to you. Each design is a complete redecoration: its own layout, furniture, colours and shopping list. Use the arrows (or your arrow keys) to switch. Drag to turn the room, scroll or pinch to zoom.</p>
+<h2 class="sr-only">3D model of a 4.85 by 9 metre living room with an open kitchen, showing seventeen complete design ideas.</h2>
 <div id="wrap"></div>
 <div class="row">
 <button id="prev" aria-label="Previous design"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
-<span id="count" style="font-size:13px;color:var(--text2);min-width:52px;text-align:center">1 / 14</span>
+<span id="count" style="font-size:13px;color:var(--text2);min-width:52px;text-align:center">1 / 17</span>
 <button id="next" aria-label="Next design"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
 <span id="fit" class="tag"></span>
 <span style="margin-left:auto;display:flex;gap:8px"><button id="bBag" aria-pressed="false">Feng shui map</button><button id="bTop">Top view</button><button id="bReset">Reset view</button></span>
@@ -95,10 +95,10 @@ th{font-weight:500;color:var(--text2)}
 <div class="card facts">
 <strong style="color:var(--text);font-weight:500">The room</strong>
 <ul>
-<li>4.85 m wide (about 5 m along the fireplace wall) × 9 m long. The far end is split: a 3.2 m part that is 80 cm deeper, and a 1.65 m part with the door to the bedrooms. About 42 m².</li>
+<li>4.85 m wide (about 5 m along the fireplace wall) × 9 m long. The far end is split: a 2.9 m part that is 80 cm deeper (the TV wall), and a 1.95 m part with the door to the bedrooms. The hallway wall beside the recess is about 60 cm thick, so the TV wall is about 30 cm narrower than first drawn. About 42 m².</li>
 <li>Kitchen: fully open to the room along about 2.85 m of the left wall, right after the fireplace. Its own size is not measured; the model shows it about 2 m deep.</li>
 <li>Entrance door: on the left wall just after the kitchen opening, about 1 m wide (position read from your sketch).</li>
-<li>Door to the bedrooms: left end of the 1.65 m wall: 25 cm wall, 1 m door, 40 cm wall.</li>
+<li>Door to the bedrooms: left end of the 1.95 m wall: 25 cm wall, 1 m door, then the thick hallway wall.</li>
 <li>Windows: two, about 95 cm each, at the right end of the fireplace wall.</li>
 <li>Fireplace: across the corner, about 1.2 m along the top wall and 75 cm down the side wall (estimated from your sketch). Pink floor zone = about 1 m kept clear in front of it.</li>
 <li>Every design keeps a clear walk of at least 90 cm from the entrance to the kitchen and to the bedroom door.</li>
@@ -141,7 +141,7 @@ function bl(r,x,y,z,m,par){const b=new THREE.Mesh(new THREE.SphereGeometry(r,16,
 function flat(pts,m,y){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],-p[1]):s.moveTo(p[0],-p[1]));const f=new THREE.Mesh(new THREE.ShapeGeometry(s),m);f.rotation.x=-Math.PI/2;f.position.y=y;S.add(f)}
 
 // ---- Room plan (metres). x = across (0 = left wall), z = along the room (0 = fireplace wall). ----
-const RW=3.2+1.65, DEP=9, NOOK=0.8, LD=DEP-NOOK, STEP=1.65;
+const RW=4.85, DEP=9, NOOK=0.8, LD=DEP-NOOK, STEP=1.95;   // STEP: the thick (about 60 cm) hallway wall leaves a 2.9 m wide recess for the TV
 const FX=1.2, FZ=0.75;                        // fireplace diagonal: 1.2 m along the top wall, 0.75 m down the left wall
 const FPA=Math.atan2(FZ,FX), FN=[Math.sin(FPA),Math.cos(FPA)], FT=[FN[1],-FN[0]], FM=[FX/2,FZ/2];
 function fpAt(d,s){return [FM[0]+FN[0]*d+FT[0]*s, FM[1]+FN[1]*d+FT[1]*s]}  // d metres out from the fireplace, s metres along it
@@ -262,7 +262,7 @@ buy:[['Dining table 220 × 95 cm','$$$','200 cm table'],['Bench 190 cm and 4 cha
 light:'Two woven pendants over the long table, a floor lamp in the recess corner, and a lamp on the console. All 2700 K.',
 b(){dining(2.1,2.4,0,2.2,0.95,0);bench(2.1,1.65,1.9,Sf,0.42);[1.4,2.1,2.8].forEach(x=>chair(x,3.18,Nf));chair(3.5,2.4,Wf);pendant(1.55,2.4);pendant(2.65,2.4);
 single(4.15,1.0,face(4.15,1.0,2.1,2.4));plant(4.5,3.3);
-tvOn(3.25,5.9,Sf,1.8);rug(3.2,7.3,2.6,2.0);sectional(3.15,8.5,2.6,Nf);coffeeR(3.4,7.2,0.4);lamp(4.55,8.65);entry(6.6)}},
+tvOn(3.25,5.9,Sf,1.8);rug(3.2,7.3,2.6,2.0);sectional(3.25,8.5,2.6,Nf);coffeeR(3.4,7.2,0.4);lamp(4.55,8.65);entry(6.6)}},
 {n:'5. Fireside chairs, long table, facing sofas',fit:OK,pal:P.classic,
 idea:'Two armchairs angle toward the fire. The dining table runs lengthways down the middle. At the deep end, two sofas face each other with the TV on the recess wall.',
 why:'Facing sofas are the classic layout for conversation: everyone sees everyone. Running the table lengthways follows the shape of the room and keeps the walks wide.',
@@ -307,7 +307,7 @@ t:'The recess curtain is a light separation only; no real privacy or sound block
 sw:[['#E4E6DC','Pale sage','60% walls'],['#B58E62','Natural wood','30% wood'],['#DCD6C7','Linen','30% fabrics'],['#6E8460','Leaf green','10% accent']],
 buy:[['Daybed 200 × 90 cm with storage drawers','$$','Simple single bed with a fitted cover'],['Ceiling curtain track and curtains across the recess','$','Tension rod and ready-made curtains'],['3-seat sofa 220 cm and two armchairs','$$$','Sofa plus two second-hand chairs'],['Round table 120 cm and 6 chairs','$$','Second-hand round table'],['4–5 large plants in matching pots','$$','Smaller plants, grown on'],['Coffee table 60 × 110 cm','$','Two side tables']],
 light:'Rattan pendant over the round table, a reading light by the daybed, a floor lamp by the sofa. Keep most plants near the windows.',
-b(){daybed(3.25,8.55,Nf,2.0);curtain(1.95,8.15,0.5);curtain(4.6,8.15,0.5);
+b(){daybed(3.25,8.55,Nf,2.0);curtain(2.2,8.15,0.5);curtain(4.6,8.15,0.5);
 rug(3.3,2.3,2.8,2.2);sofa(4.4,2.3,2.2,Wf);coffee(3.35,2.3,0.6,1.1);single(2.3,1.75,Ef);single(2.3,2.85,Ef);lamp(4.5,0.6);
 roundDining(2.4,5.6,0.6,6);plant(4.5,4.4,1.1);plant(1.45,7.85,0.9);plant(4.55,7.55);plant(2.55,0.35,0.8);entry(6.6)}},
 {n:'10. Open middle',fit:OK,pal:P.ind,
@@ -347,7 +347,7 @@ sw:[['#D8C7AE','Sand modular sofa','5 seats'],['#C9A86A','Rattan chair','texture
 buy:[['Low modular sofa, 5 blocks for an L about 280 + 190 cm','$$$','3-seat sofa plus a 2-seat sofa in the same fabric'],['Round rattan bowl chair','$','Second-hand'],['Leather sling chair','$$','Canvas sling chair'],['Rust pouf','$','Floor cushion'],['Round coffee table about 90 cm','$','Large tray on a stool'],['TV unit 160 cm for the left wall','$$','Wall bracket and a shelf']],
 light:'Woven pendants over the table, a floor lamp in the far corner of the sofa, and a lamp beside the rattan chair.',
 b(){dining(2.3,2.4,Ef,1.8,0.9,3);pendant(2.3,1.95);pendant(2.3,2.85);shelf(4.67,3.9,Wf,1.8,2.2);
-rug(3.1,7.0,2.8,2.4);pc('sofa','low',3.25,8.45,Nf,null,2.8,1.0);pc('sofa','low',4.3,6.85,Wf,null,1.9,1.0);pc('coffee','round',2.9,7.0,0,null,0.9,0.9);
+rug(3.1,7.0,2.8,2.4);pc('sofa','low',3.35,8.45,Nf,null,2.8,1.0);pc('sofa','low',4.3,6.85,Wf,null,1.9,1.0);pc('coffee','round',2.9,7.0,0,null,0.9,0.9);
 pc('arm','rattan',2.2,5.75,face(2.2,5.75,3.0,7.2),null);pc('arm','sling',3.3,5.6,face(3.3,5.6,3.0,7.2),null);pouf(1.95,7.4,0.25,X.rust);tvOn(0.21,6.6,Ef,1.6);lamp(4.6,5.2);plant(4.55,5.6)}},
 {n:'14. Feng shui home',fit:OK,pal:P.feng,
 idea:'The sofa sits against the right wall with a clear view of the front door, facing a TV on the left wall. A pair of armchairs sits in the recess. A round table for six sits by the kitchen, the middle of the room stays open on a round rug, and each of the nine feng shui areas gets its own touch.',
@@ -369,7 +369,52 @@ fs:['<b>Command position:</b> the sofa has a solid wall behind it and sees the f
 '<b>Calm screens and no clutter:</b> TV behind doors or covered when off, closed storage, nothing pushed under the sofa, live plants (no dried flowers, no spiky cacti near seats).'],
 b(){roundDining(2.3,2.2,0.6,6);cab(3.6,0.23,Sf,1.4,0.6);plant(4.55,0.45,1.2);plant(4.5,2.5,0.9);
 cy(0.8,0.8,0.012,2.4,0,4.45,X.mustard);cab(4.62,4.4,Wf,1.6);art(4.84,1.65,4.4,-Math.PI/2,1.0,0.7,X.rust);entry(5.5);
-tvOn(0.21,7.0,Ef,1.6);rug(3.2,7.1,2.6,2.4);sofa(4.4,7.0,2.4,Wf);coffeeR(3.15,7.0,0.42);single(2.4,8.45,face(2.4,8.45,3.15,7.0));single(3.5,8.45,face(3.5,8.45,3.15,7.0));lamp(4.6,5.55);lamp(4.6,8.45)}}
+tvOn(0.21,7.0,Ef,1.6);rug(3.2,7.1,2.6,2.4);sofa(4.4,7.0,2.4,Wf);coffeeR(3.15,7.0,0.42);single(2.5,8.45,face(2.5,8.45,3.15,7.0));single(3.5,8.45,face(3.5,8.45,3.15,7.0));lamp(4.6,5.55);lamp(4.6,8.45)}},
+{n:'15. TV on the right wall, seen from the kitchen',fit:OK,pal:P.feng,
+idea:'The TV hangs on the long right wall. A 3-seater faces it straight on, with a low cabinet behind it. The second 3-seater sits in the recess facing the room, and two armchairs close the group: 8 seats. A round table for six stays by the kitchen.',
+why:'Only the right wall is in clear view from inside the kitchen, so whoever cooks can turn round and watch. The recess sofa has the best feng shui seat in the house: solid wall behind, the whole room and the front door in view.',
+t:'The TV sofa does not face the front door; it sees it at its side, with a solid cabinet at its back (the usual feng shui cure). The walk to the bedrooms passes behind that cabinet.',
+sw:[['#EFE8DC','Warm cream','60% walls · earth'],['#A9825A','Honey oak','30% wood'],['#8C9A76','Sage','chairs · wood'],['#B4623F','Terracotta','10% accent · fire']],
+buy:[['3-seat sofa 220 cm with rounded arms (faces the TV)','$$','Second-hand sofa with a new cover'],['Second 3-seat sofa 220 cm, same fabric or a quiet match, for the recess','$$','Same model in a second colour'],['Two matching round-backed armchairs (a pair)','$$','Second-hand pair, re-covered'],['Low cabinet 200 × 35 cm behind the TV sofa, 70–75 cm high','$$','Flat-pack sideboard, screwed to the floor or wall'],['TV unit 160 cm with doors for the right wall, TV 65"','$$','Wall bracket and a cloth to cover the screen when off'],['Round table 120 cm and 6 chairs','$$','Second-hand round table'],['Round coffee table 90 cm and a 260 × 260 cm rug','$$','Jute rug, tray on a stool']],
+light:'Pendant over the round table, lamps on the cabinet behind the TV sofa (they light the walk to the bedrooms too), and a floor lamp by the recess sofa. Warm white 2700 K.',
+fs:['<b>Command position:</b> the recess sofa has a solid wall behind it and sees the front door diagonally. The TV sofa has a solid cabinet behind it and the door at its side, never straight behind it.',
+'<b>No seat has its back to the front door</b>, and the 1 m walk from the front door to the bedrooms stays clear.',
+'<b>Soft shapes:</b> round dining and coffee tables, rounded sofa arms and round-backed chairs.',
+'<b>Calm screen:</b> TV unit with doors, or cover the screen when it is off.',
+'<b>Wealth (window corner):</b> healthy round-leaf plants and a purple cushion. <b>Relationships (recess):</b> two matching lamps or cushions in pairs.',
+'<b>Fire and water apart:</b> any water feature sits by the windows, far from the fireplace.'],
+b(){roundDining(2.3,2.2,0.6,6);plant(4.55,0.45,1.2);plant(4.5,2.6,0.9);
+rug(3.2,6.6,2.6,2.6);sofa(1.85,6.45,2.2,Ef);cab(1.15,6.45,Ef,2.0,0.72,0.35);tvOn(4.62,6.45,Wf,1.6);coffeeR(3.25,6.6,0.45);
+sofa(3.2,8.5,2.2,Nf);single(2.75,5.0,face(2.75,5.0,3.25,6.6));single(3.75,5.0,face(3.75,5.0,3.25,6.6));lamp(4.6,8.6);lamp(4.6,5.0)}},
+{n:'16. L-sofa facing the TV',fit:OK,pal:P.green,
+idea:'The long side of an L-shaped sofa faces a TV on the right wall, with its chaise toward the kitchen end. A 3-seater sits in the recess facing the room, and one armchair makes 8. The round table stays by the kitchen.',
+why:'The L gives the TV watchers the long, straight seat, and its chaise is the favourite spot to stretch out. Like design 15, the TV is on the one wall the kitchen can see, and the recess sofa takes the feng shui command seat.',
+t:'An L is bulkier than two straight sofas; check the L comes with the chaise on the correct side (on the left when you sit facing the TV) before ordering.',
+sw:[['#E4E6DC','Pale sage','60% walls'],['#B58E62','Natural wood','30% wood'],['#DCD6C7','Linen','30% fabrics'],['#6E8460','Leaf green','10% accent']],
+buy:[['L-shaped sofa about 260 cm with a chaise on the left (as you sit)','$$$','3-seat sofa plus a matching footstool'],['3-seat sofa 220 cm for the recess','$$','Second-hand sofa with a new cover'],['Round-backed armchair','$$','Second-hand armchair, re-covered'],['Low cabinet 200 × 35 cm behind the L, 70–75 cm high','$$','Flat-pack sideboard'],['TV unit 160 cm with doors for the right wall, TV 65"','$$','Wall bracket and a cover'],['Round table 120 cm and 6 chairs','$$','Second-hand round table'],['Round coffee table 90 cm','$','Tray on a stool']],
+light:'Rattan pendant over the round table, lamps on the cabinet behind the L, a floor lamp by the recess sofa. Warm white 2700 K.',
+fs:['<b>Command position:</b> the recess sofa has a wall behind it and sees the door. The L has a solid cabinet at its back and sees the door at its side.',
+'<b>No seat has its back to the front door</b>; the walk to the bedrooms stays 1 m wide.',
+'<b>Soft shapes:</b> round dining and coffee tables, round-backed armchair.',
+'<b>Calm screen:</b> TV behind doors or covered when off; live plants, no clutter under the sofas.',
+'<b>Wealth (window corner):</b> round-leaf plants. <b>Family (by the table):</b> a wooden table and family photos.'],
+b(){roundDining(2.3,2.2,0.6,6);plant(4.55,0.45,1.2);plant(4.5,2.6,0.9);
+rug(3.2,6.8,2.6,2.6);sectional(1.85,6.6,2.6,Ef);cab(1.2,6.6,Ef,2.2,0.72,0.35);tvOn(4.62,6.6,Wf,1.6);coffeeR(3.3,6.95,0.45);
+sofa(3.3,8.5,2.2,Nf);single(3.95,5.05,face(3.95,5.05,3.3,6.95));lamp(4.6,8.6);plant(4.55,4.6,0.9)}},
+{n:'17. TV on the far wall, straight down the room',fit:TI,pal:P.warm,
+idea:'The TV sits on the recess wall at the far end. One 3-seater faces it, its back to the dining area with a low cabinet behind. The second 3-seater runs along the right wall, and two armchairs face it: 8 seats.',
+why:'The main sofa looks straight at the TV at a perfect 2–2.5 m. The right-hand sofa has a wall behind it and sees the front door, so it is the feng shui command seat.',
+t:'From the kitchen the TV is about 7.5 m away and can be seen only from the front half of the kitchen (the kitchen wall hides it further in). The armchairs and the walk to the bedrooms are a tight fit.',
+sw:[['#F1ECE3','Warm white','60% walls'],['#C49A6C','Light oak','30% wood'],['#D9CFBF','Oatmeal','30% fabrics'],['#8E9A6B','Olive','10% accent']],
+buy:[['Two 3-seat sofas about 220 cm (one may be 200 cm)','$$$','One new, one second-hand in a similar colour'],['Two small round-backed armchairs, 75 cm wide at most','$$','Second-hand pair'],['Low cabinet 200 × 35 cm behind the main sofa','$$','Flat-pack sideboard'],['TV unit 140 cm with doors for the recess wall, TV 65"','$$','Wall bracket and a shelf'],['Round table 120 cm and 6 chairs','$$','Second-hand round table'],['Round coffee table 90 cm and a 260 × 240 cm rug','$$','Jute rug']],
+light:'Pendant over the round table, lamps on the cabinet behind the main sofa, a reading lamp by the armchairs. Warm white 2700 K.',
+fs:['<b>Command position:</b> the right-hand sofa has a wall behind it and sees the front door. The main sofa has a solid cabinet behind it and the door far off to its side.',
+'<b>No seat has its back to the front door</b>; the walk to the bedrooms stays about 1 m wide.',
+'<b>Soft shapes:</b> round tables and round-backed armchairs.',
+'<b>Calm screen:</b> TV unit with doors; cover the screen when off.'],
+b(){roundDining(2.3,2.2,0.6,6);plant(4.55,0.45,1.2);
+rug(3.0,7.4,2.6,2.4);sofa(3.2,6.1,2.2,Sf);cab(3.2,5.45,Nf,2.0,0.72,0.35);tvOn(3.2,DEP-0.21,Nf,1.4);
+sofa(4.4,7.65,2.0,Wf);coffeeR(3.0,7.45,0.45);single(1.55,6.95,Ef);single(1.55,7.75,Ef);lamp(1.4,5.6)}}
 ];
 // ---- Score cards: [easy everyday, talking, TV, fire & daylight, room for guests, storage, feng shui, verdict]. Cost is worked out from each shopping list. ----
 const CR=[['flow','Easy everyday','short walk from kitchen to table, wide clear paths'],['talk','Good for talking','seats face each other, close enough to chat'],['tv','TV comfort','TV seen straight on, at a good distance'],['light','Fire and daylight','seats enjoy the fireplace and the windows'],['seats','Room for guests','how many can sit in the lounge and at the table'],['store','Storage','places to put things away'],['cost','Low cost','from the shopping list: more $ means a lower score'],['fs','Feng shui','sofa sees the door, round shapes, calm flow']];
@@ -387,7 +432,10 @@ const SC=[
 [3,5,4,4,5,3,2,'Best for eight people watching and chatting. Weak spot: the table is far from the kitchen.'],
 [5,5,2,2,5,3,3,'Best for a family that talks more than it watches. Weak spot: TV from the side.'],
 [5,4,3,2,5,4,4,'Best for eight in a relaxed, low corner. Weak spot: low seats are hard for older visitors.'],
-[5,4,3,4,4,3,5,'Best if you want feng shui and a calm, balanced room. Weak spot: the TV is far from the sofa and needs a big screen.']];
+[5,4,3,4,4,3,5,'Best if you want feng shui and a calm, balanced room. Weak spot: the TV is far from the sofa and needs a big screen.'],
+[4,4,5,3,5,4,4,'Best match for your wishes: a 3-seater faces the TV, and the kitchen can see it. Weak spot: the TV sofa sees the door only at its side.'],
+[4,4,5,3,5,4,4,'Your wishes with an L-sofa. Weak spot: an L is bulky, and the chaise side must be right.'],
+[4,4,5,2,5,4,4,'Best straight-on TV view from the sofa. Weak spot: the kitchen sees the TV only from its front half.']];
 SC.forEach((r,i)=>{const b=D[i].buy.map(x=>x[1].length),avg=b.reduce((a,c)=>a+c,0)/b.length;D[i].sc={flow:r[0],talk:r[1],tv:r[2],light:r[3],seats:r[4],store:r[5],cost:Math.max(1,Math.min(5,Math.round(5-(avg-1)*2))),fs:r[6]};D[i].v=r[7]});
 let WT;try{WT=JSON.parse(localStorage.getItem('hdWeights'))}catch(e){}
 if(!WT||CR.some(c=>!(c[0] in WT)))WT=Object.fromEntries(CR.map(c=>[c[0],2]));
