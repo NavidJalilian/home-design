@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Living room – 13 designs in 3D</title>
+<title>Living room – 14 designs in 3D</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 :root{--bg:#faf9f5;--card:#ffffff;--neutral:#efece4;--text:#1f1e1c;--text2:#6b6862;--border:rgba(0,0,0,.12);--border-strong:rgba(0,0,0,.25);
@@ -33,21 +33,30 @@ button:focus-visible{outline:2px solid #378add;outline-offset:2px}
 table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
 th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}
 th{font-weight:500;color:var(--text2)}
+.dots{letter-spacing:2px;color:#c08a3e;white-space:nowrap}
+.sc td:first-child{width:38%}
+.judge select{font:inherit;font-size:13px;color:var(--text);background:var(--card);border:1px solid var(--border-strong);border-radius:6px;padding:2px 4px}
+.wts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 16px;margin:10px 0 14px}
+.wts label{display:flex;flex-direction:column;font-size:13px;color:var(--text2);gap:2px}
+.rank td,.rank th{text-align:center;padding:5px 4px}.rank td:nth-child(2),.rank th:nth-child(2){text-align:left;min-width:190px}.rank td:nth-child(3){white-space:nowrap}.rank th{font-size:12px}
+.rank button{border:none;padding:0;text-align:left;text-decoration:underline;font-size:14px}
+.rank tr.cur td{background:var(--neutral)}
+.bar{display:inline-block;height:8px;border-radius:4px;background:#c08a3e;vertical-align:middle;margin-right:6px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
-<h1>Living room: 13 designs</h1>
-<p class="sub">Not sure which sofa, chairs or tables you like? <a href="choose.html">Compare furniture shapes side by side</a> first. Designs 11–13 seat 8 in the lounge using mixed, non-matching pieces. Each design is a complete redecoration: its own layout, furniture, colours and shopping list. Use the arrows (or your arrow keys) to switch. Drag to turn the room, scroll or pinch to zoom.</p>
-<h2 class="sr-only">3D model of a 4.85 by 9 metre living room with an open kitchen, showing ten complete design ideas.</h2>
+<h1>Living room: 14 designs</h1>
+<p class="sub">Not sure which sofa, chairs or tables you like? <a href="choose.html">Compare furniture shapes side by side</a> first. Designs 11–13 seat 8 in the lounge using mixed, non-matching pieces. Design 14 follows feng shui throughout. Not sure which is best? Each design has a score card, and <a href="#judge">the comparison at the bottom</a> ranks all of them by what matters to you. Each design is a complete redecoration: its own layout, furniture, colours and shopping list. Use the arrows (or your arrow keys) to switch. Drag to turn the room, scroll or pinch to zoom.</p>
+<h2 class="sr-only">3D model of a 4.85 by 9 metre living room with an open kitchen, showing fourteen complete design ideas.</h2>
 <div id="wrap"></div>
 <div class="row">
 <button id="prev" aria-label="Previous design"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
-<span id="count" style="font-size:13px;color:var(--text2);min-width:52px;text-align:center">1 / 10</span>
+<span id="count" style="font-size:13px;color:var(--text2);min-width:52px;text-align:center">1 / 14</span>
 <button id="next" aria-label="Next design"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
 <span id="fit" class="tag"></span>
-<span style="margin-left:auto;display:flex;gap:8px"><button id="bTop">Top view</button><button id="bReset">Reset view</button></span>
+<span style="margin-left:auto;display:flex;gap:8px"><button id="bBag" aria-pressed="false">Feng shui map</button><button id="bTop">Top view</button><button id="bReset">Reset view</button></span>
 </div>
 <div class="info" style="margin-top:16px">
 <p id="name" style="font-size:18px;font-weight:500"></p>
@@ -56,10 +65,32 @@ th{font-weight:500;color:var(--text2)}
 <p style="font-size:15px;margin-top:4px"><span class="lbl">Trade-off: </span><span id="tr"></span></p>
 </div>
 <div class="card">
+<h3 style="margin-top:0">Score card <span id="total" style="color:var(--text2);font-weight:400"></span></h3>
+<p id="verdict" style="margin:0 0 6px;font-size:15px"></p>
+<table class="sc"><tbody id="scores"></tbody></table>
+<p style="margin:8px 0 0;font-size:13px;color:var(--text2)">Scores are 1–5 and are my judgement from the plan, except cost, which is worked out from the shopping list. Total uses the weights you set in the comparison below.</p>
+</div>
+<div class="card" id="fsCard" hidden>
+<h3 style="margin-top:0">Feng shui checklist</h3>
+<p style="margin:0 0 6px;font-size:14px;color:var(--text2)">Press <b>Feng shui map</b> above to see the nine life areas drawn on the floor.</p>
+<ul id="fsList" style="margin:0;padding-left:20px"></ul>
+</div>
+<div class="card">
 <h3 style="margin-top:0">Colours</h3><div id="pal"></div>
 <h3>What to buy</h3>
 <table><thead><tr><th scope="col">Item</th><th scope="col">Cost (estimate)</th><th scope="col">Cheaper option</th></tr></thead><tbody id="buy"></tbody></table>
 <h3>Lighting</h3><p id="light" style="margin:0;font-size:15px"></p>
+</div>
+<div class="card judge" id="judge">
+<h3 style="margin-top:0">How to judge the designs</h3>
+<p style="margin:0;font-size:15px">There is no single best design: it depends on how your family lives. Say how much each thing matters to you, and the list re-ranks. A good test: pick your top two, then walk through a normal weekday evening and a dinner with guests in each.</p>
+<div class="wts" id="wts"></div>
+<div style="overflow-x:auto"><table class="rank"><thead id="rankHead"></thead><tbody id="rank"></tbody></table></div>
+</div>
+<div class="card facts">
+<strong style="color:var(--text);font-weight:500">The feng shui map (bagua)</strong>
+<p style="margin:6px 0 0">Feng shui is a traditional Chinese way of arranging a home so that energy (called <i>chi</i>) flows gently. It is a tradition, not a science. Its map, the <i>bagua</i>, splits a room into nine life areas. Here it is laid out from the front door (the "Western" method), because we don't know which compass way the house faces. A traditional compass reading could move the areas.</p>
+<ul id="bagLegend"></ul>
 </div>
 <div class="card facts">
 <strong style="color:var(--text);font-weight:500">The room</strong>
@@ -175,6 +206,7 @@ function curtain(x,z,w){const p=new THREE.Mesh(new THREE.PlaneGeometry(w,2.5),M.
 function lamp(x,z){cy(0.15,0.15,0.03,x,0,z,M.metal);cy(0.015,0.015,1.45,x,0,z,M.metal);cy(0.15,0.22,0.3,x,1.42,z,M.shade)}
 function plant(x,z,s=1){cy(0.17*s,0.13*s,0.35*s,x,0,z,M.pot);bl(0.3*s,x,0.72*s,z,M.leaf);bl(0.22*s,x+0.08*s,1.05*s,z-0.05*s,M.leaf2)}
 function bench(x,z,len,f,dep){const g=G(x,z,f);bx(len,0.42,dep,0,0,0,M.wood,g);bx(len-0.04,0.06,dep-0.04,0,0.42,0,M.c2,g);bx(len,0.35,0.06,0,0.48,-dep/2+0.03,M.c2,g)}
+function art(x,y,z,ry,w,h,m){const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);p.position.set(x,y,z);p.rotation.y=ry;F.add(p)}
 function entry(z){cab(0.18,z,Ef,1.1,0.9,0.35)}   // narrow shoe/coat cabinet by the front door
 
 // ---- Colour palettes. Keys are material names; feat = the fireplace wall (defaults to the wall colour). ----
@@ -188,6 +220,7 @@ tonal:{wall:'#E6DED3',floor:'#B9A58E',wood:'#8C7663',sofa:'#D4C8B8',chair:'#A898
 dark:{feat:'#2F3F3E',wall:'#ECE7DE',floor:'#A57E57',wood:'#7A5338',sofa:'#CFC3B0',chair:'#6E4E3A',stone:'#3A3A38',c1:'#3F5150',c2:'#C9A46A',shade:'#EFE6D6',pot:'#C9A46A',metal:'#B8975A',rug:['#D9CCB6','#3F5150']},
 blue:{wall:'#EEF0EE',floor:'#CDB290',wood:'#C9A97E',sofa:'#E4DED2',chair:'#8FA4B8',stone:'#E5E2DB',c1:'#2F4E6E',c2:'#D9C29E',shade:'#F2EFE8',pot:'#6F8BA6',metal:'#3A3A3A',rug:['#E6E1D6','#6F8BA6']},
 green:{wall:'#E4E6DC',floor:'#C4A27C',wood:'#B58E62',sofa:'#DCD6C7',chair:'#9AA58A',stone:'#DCD8CC',c1:'#6E8460',c2:'#E8DCC4',shade:'#EFEDE3',pot:'#D6CBB6',metal:'#3A3A3A',rug:['#E2DFD2','#9AA58A']},
+feng:{wall:'#EFE8DC',floor:'#C29E76',wood:'#A9825A',sofa:'#D6C6AE',chair:'#8C9A76',stone:'#DDD3C3',c1:'#B4623F',c2:'#EDE6DA',shade:'#F3EBDD',pot:'#ECE7DE',metal:'#B8975A',rug:['#E6DAC4','#8C9A76']},
 ind:{wall:'#D9D7D2',floor:'#8C7A68',wood:'#5E4B3C',sofa:'#8F8D88',chair:'#8E5A35',stone:'#A9A7A2',c1:'#B8865A',c2:'#D7D3CB',shade:'#2E2E2E',pot:'#7F7C77',metal:'#1F1F1F',rug:['#C9C6BF','#8D8A84']}
 };
 const OK='ok',TI='tight';
@@ -315,8 +348,75 @@ buy:[['Low modular sofa, 5 blocks for an L about 280 + 190 cm','$$$','3-seat sof
 light:'Woven pendants over the table, a floor lamp in the far corner of the sofa, and a lamp beside the rattan chair.',
 b(){dining(2.3,2.4,Ef,1.8,0.9,3);pendant(2.3,1.95);pendant(2.3,2.85);shelf(4.67,3.9,Wf,1.8,2.2);
 rug(3.1,7.0,2.8,2.4);pc('sofa','low',3.25,8.45,Nf,null,2.8,1.0);pc('sofa','low',4.3,6.85,Wf,null,1.9,1.0);pc('coffee','round',2.9,7.0,0,null,0.9,0.9);
-pc('arm','rattan',2.2,5.75,face(2.2,5.75,3.0,7.2),null);pc('arm','sling',3.3,5.6,face(3.3,5.6,3.0,7.2),null);pouf(1.95,7.4,0.25,X.rust);tvOn(0.21,6.6,Ef,1.6);lamp(4.6,5.2);plant(4.55,5.6)}}
+pc('arm','rattan',2.2,5.75,face(2.2,5.75,3.0,7.2),null);pc('arm','sling',3.3,5.6,face(3.3,5.6,3.0,7.2),null);pouf(1.95,7.4,0.25,X.rust);tvOn(0.21,6.6,Ef,1.6);lamp(4.6,5.2);plant(4.55,5.6)}},
+{n:'14. Feng shui home',fit:OK,pal:P.feng,
+idea:'The sofa sits against the right wall with a clear view of the front door, facing a TV on the left wall. A pair of armchairs sits in the recess. A round table for six sits by the kitchen, the middle of the room stays open on a round rug, and each of the nine feng shui areas gets its own touch.',
+why:'Feng shui wants you to sit where you can see who comes in, with support behind you. Round shapes and a few "stepping stones" (round table, round rug, lounge group) slow the long 9 m room down so it feels calm instead of like a corridor. All five elements are present: wood, fire, earth, metal and water.',
+t:'The TV is about 4 m from the sofa, so it needs a large screen (65–75"), and people walking to the bedrooms pass in front of it. The feng shui map is laid out from the front door because the house\'s compass direction is unknown.',
+sw:[['#EFE8DC','Warm cream','60% walls · earth'],['#A9825A','Honey oak','30% wood'],['#8C9A76','Sage','chairs · wood'],['#B4623F','Terracotta','10% accent · fire']],
+buy:[['3-seat sofa 240 cm with soft rounded arms','$$','Second-hand sofa with a new cover'],['Two matching round-backed armchairs (a pair)','$$','Second-hand pair, re-covered'],['Round wooden table 120 cm and 6 chairs','$$','Second-hand round table'],['Round coffee table 85 cm','$','Round tray on a stool'],['Low TV unit 160 cm with doors, for the left wall','$$','Wall bracket and a cloth to cover the screen when off'],['Round ochre rug 160 cm and a lounge rug 260 × 200 cm','$$','Jute rugs'],['3–4 healthy round-leaf plants (money tree, jade, rubber plant)','$','Smaller plants, grown on'],['Small tabletop fountain or glass bowl for the window cabinet','$','Glass bowl of water with a floating flower'],['Terracotta or red artwork for the right wall','$','Framed print or painted canvas']],
+light:'Bright, warm light at the entrance. A pendant over the round table, a pair of matching lamps either side of the sofa, and a lamp on the sideboard below the red art. Warm white 2700 K, and let daylight in: no heavy curtains.',
+fs:['<b>Command position:</b> the sofa has a solid wall behind it and sees the front door at an angle, not straight on. No seat has its back to the front door.',
+'<b>Entrance (Career):</b> clear and well lit, shoes in a closed cabinet, a dark-blue doormat (water). No mirror facing the door: it is said to push energy straight back out.',
+'<b>Slow the long room:</b> the round table, round rug and the lounge group act as stepping stones, so energy wanders through the 9 m room instead of rushing from the windows to the bedroom door.',
+'<b>Soft shapes:</b> round dining and coffee tables and round-backed chairs. No sharp corners point at a seat.',
+'<b>Wealth (window corner):</b> healthy round-leaf plants, a purple cushion, and the small fountain on the low cabinet. Water feeds wood, which is this corner\'s element.',
+'<b>Fame (middle of the right wall):</b> terracotta or red art with a lamp below it on the sideboard.',
+'<b>Relationships (the recess):</b> things in pairs: two armchairs side by side, two lamps, two matching cushions, in pink or earth tones.',
+'<b>Family (by the table):</b> a wooden table and family photos. <b>Health (middle):</b> kept open, on the ochre rug. <b>Knowledge (fireplace corner):</b> a few books on the mantel.',
+'<b>Fire and water apart:</b> the fountain sits 3 m from the fireplace. If the sink is right next to the stove, a small plant between them is the usual fix.',
+'<b>Kitchen:</b> whoever cooks stands with their back to the room. A shiny splashback or small mirror lets them see who comes in.',
+'<b>Calm screens and no clutter:</b> TV behind doors or covered when off, closed storage, nothing pushed under the sofa, live plants (no dried flowers, no spiky cacti near seats).'],
+b(){roundDining(2.3,2.2,0.6,6);cab(3.6,0.23,Sf,1.4,0.6);plant(4.55,0.45,1.2);plant(4.5,2.5,0.9);
+cy(0.8,0.8,0.012,2.4,0,4.45,X.mustard);cab(4.62,4.4,Wf,1.6);art(4.84,1.65,4.4,-Math.PI/2,1.0,0.7,X.rust);entry(5.5);
+tvOn(0.21,7.0,Ef,1.6);rug(3.2,7.1,2.6,2.4);sofa(4.4,7.0,2.4,Wf);coffeeR(3.15,7.0,0.42);single(2.4,8.45,face(2.4,8.45,3.15,7.0));single(3.5,8.45,face(3.5,8.45,3.15,7.0));lamp(4.6,5.55);lamp(4.6,8.45)}}
 ];
+// ---- Score cards: [easy everyday, talking, TV, fire & daylight, room for guests, storage, feng shui, verdict]. Cost is worked out from each shopping list. ----
+const CR=[['flow','Easy everyday','short walk from kitchen to table, wide clear paths'],['talk','Good for talking','seats face each other, close enough to chat'],['tv','TV comfort','TV seen straight on, at a good distance'],['light','Fire and daylight','seats enjoy the fireplace and the windows'],['seats','Room for guests','how many can sit in the lounge and at the table'],['store','Storage','places to put things away'],['cost','Low cost','from the shopping list: more $ means a lower score'],['fs','Feng shui','sofa sees the door, round shapes, calm flow']];
+const SC=[
+[5,3,5,3,4,3,2,'Best for a family that cooks and watches TV every day. Weak spot: the sofa has its back to the front door.'],
+[3,3,4,5,3,3,2,'Best for enjoying the fire and the light. Weak spot: carrying plates 5 m to the table.'],
+[3,4,4,5,3,4,3,'Best for couples and small households. Weak spot: the table seats only 4.'],
+[5,3,4,3,4,3,4,'Best for a family whose life happens in the kitchen. Weak spot: the console back is on show.'],
+[4,5,2,4,5,3,3,'Best for talkers and hosts. Weak spot: TV is seen from the side.'],
+[3,3,4,3,3,4,2,'Best if someone works from home. Weak spot: work clutter is in the living room.'],
+[3,4,1,5,3,5,2,'Best for readers who want no TV. Weak spot: the most costly, and the sofa\'s back faces the door.'],
+[3,4,4,4,5,4,2,'Best for big dinners. Weak spot: crowded on normal days.'],
+[4,4,1,4,4,3,4,'Best if family often stays over. Weak spot: no TV, and the curtain gives little privacy.'],
+[5,2,2,2,3,4,3,'Best for children who play or for exercise. Weak spot: seats feel far apart.'],
+[3,5,4,4,5,3,2,'Best for eight people watching and chatting. Weak spot: the table is far from the kitchen.'],
+[5,5,2,2,5,3,3,'Best for a family that talks more than it watches. Weak spot: TV from the side.'],
+[5,4,3,2,5,4,4,'Best for eight in a relaxed, low corner. Weak spot: low seats are hard for older visitors.'],
+[5,4,3,4,4,3,5,'Best if you want feng shui and a calm, balanced room. Weak spot: the TV is far from the sofa and needs a big screen.']];
+SC.forEach((r,i)=>{const b=D[i].buy.map(x=>x[1].length),avg=b.reduce((a,c)=>a+c,0)/b.length;D[i].sc={flow:r[0],talk:r[1],tv:r[2],light:r[3],seats:r[4],store:r[5],cost:Math.max(1,Math.min(5,Math.round(5-(avg-1)*2))),fs:r[6]};D[i].v=r[7]});
+let WT;try{WT=JSON.parse(localStorage.getItem('hdWeights'))}catch(e){}
+if(!WT||CR.some(c=>!(c[0] in WT)))WT=Object.fromEntries(CR.map(c=>[c[0],2]));
+function total(d){let s=0,m=0;CR.forEach(([k])=>{s+=WT[k]*d.sc[k];m+=WT[k]*5});return m?Math.round(100*s/m):0}
+const dots=n=>'●'.repeat(n)+'○'.repeat(5-n);
+function renderRank(){const $=id=>document.getElementById(id);
+const order=D.map((d,i)=>[i,total(d)]).sort((a,b)=>b[1]-a[1]);
+$('rankHead').innerHTML='<tr><th scope="col">#</th><th scope="col">Design</th><th scope="col">Score</th>'+CR.map(c=>'<th scope="col" title="'+c[2]+'">'+c[1]+'</th>').join('')+'</tr>';
+$('rank').replaceChildren(...order.map(([i,t],n)=>{const tr=document.createElement('tr');if(i===cur)tr.className='cur';
+const td=x=>{const c=document.createElement('td');if(x instanceof Node)c.append(x);else c.textContent=x;tr.append(c);return c};
+td(n+1);const b=document.createElement('button');b.textContent=D[i].n;b.onclick=()=>{show(i);document.getElementById('wrap').scrollIntoView({behavior:'smooth'})};td(b);
+const sc=td('');const bar=document.createElement('span');bar.className='bar';bar.style.width=(t*0.5)+'px';sc.append(bar,t);
+CR.forEach(([k])=>td(D[i].sc[k]));return tr}));
+$('total').textContent='· '+total(D[cur])+' / 100 with your weights'}
+{const box=document.getElementById('wts');CR.forEach(([k,nm,help])=>{const l=document.createElement('label');l.innerHTML='<span><b style="color:var(--text);font-weight:500">'+nm+'</b> · '+help+'</span>';
+const s=document.createElement('select');[['0','Not important'],['1','A little'],['2','Important'],['3','Very important']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;s.append(o)});
+s.value=String(WT[k]);s.onchange=()=>{WT[k]=+s.value;try{localStorage.setItem('hdWeights',JSON.stringify(WT))}catch(e){}renderRank()};l.append(s);box.append(l)})}
+// ---- Feng shui map (bagua), laid out from the front door on the left wall. Rows run along the room (fireplace end first), columns go away from the door. ----
+const BAG=[[['Knowledge','#3d6e8f','calm, books, earth tones'],['Family','#4f7d45','wood, plants, family photos'],['Wealth','#7a4d8f','purple, healthy plants, a little water']],
+[['Career','#1f2b3a','entrance: clear, bright, dark blue'],['Health','#b8923a','centre: open, yellow and earth tones'],['Fame','#b23a2e','red, lights, art you are proud of']],
+[['Helpful people','#7d7d7d','grey and metal, kept tidy'],['Children','#c9c3b5','white and metal, playful things'],['Relationships','#c76f86','pairs of things, pink and earth tones']]];
+document.getElementById('bagLegend').innerHTML=BAG.flat().map(([n,c,t])=>'<li><span style="color:'+c+'">■</span> <b>'+n+'</b>: '+t+'</li>').join('');
+const bag=(()=>{const k=100,c=document.createElement('canvas');c.width=RW*k;c.height=DEP*k;const g=c.getContext('2d');const cw=RW/3,ch=DEP/3;
+BAG.forEach((row,r)=>row.forEach(([n,col],q)=>{g.fillStyle=col;g.globalAlpha=0.32;g.fillRect(q*cw*k,r*ch*k,cw*k,ch*k);g.globalAlpha=1;g.strokeStyle='#ffffff';g.lineWidth=4;g.strokeRect(q*cw*k,r*ch*k,cw*k,ch*k);
+g.fillStyle='#1f1e1c';g.font='600 22px system-ui,sans-serif';g.textAlign='left';n.split(' ').forEach((w,j)=>g.fillText(w,q*cw*k+10,r*ch*k+28+j*24))}));
+g.clearRect(0,LD*k,STEP*k,NOOK*k);
+const m=new THREE.Mesh(new THREE.PlaneGeometry(RW,DEP),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));
+m.rotation.x=-Math.PI/2;m.position.set(RW/2,0.02,DEP/2);m.renderOrder=2;m.visible=false;S.add(m);return m})();
+document.getElementById('bBag').onclick=e=>{bag.visible=!bag.visible;e.currentTarget.setAttribute('aria-pressed',bag.visible);e.currentTarget.style.background=bag.visible?'var(--neutral)':'';dirty=true};
 function applyPal(p){Object.keys(p).forEach(k=>{if(k!=='rug'&&M[k])M[k].color.set(p[k])});M.feat.color.set(p.feat||p.wall);
 if(M.rug.map)M.rug.map.dispose();M.rug.map=rugTex(p.rug[0],p.rug[1]);M.rug.needsUpdate=true}
 let cur=0,dirty=true;
@@ -326,7 +426,10 @@ $('count').textContent=(cur+1)+' / '+D.length;$('name').textContent=d.n;$('idea'
 const f=$('fit');f.textContent=d.fit===OK?'Fits well':'Tight';f.style.background=d.fit===OK?'var(--ok-bg)':'var(--warn-bg)';f.style.color=d.fit===OK?'var(--ok-text)':'var(--warn-text)';
 $('pal').replaceChildren(...d.sw.map(([h,nm,role])=>{const sp=document.createElement('span');sp.className='sw';const c=document.createElement('i');c.style.background=h;sp.append(c,nm+' · '+role);return sp}));
 $('buy').replaceChildren(...d.buy.map(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.append(td)});return tr}));
-history.replaceState(null,'','#'+(cur+1));dirty=true}
+$('verdict').textContent=d.v;
+$('scores').replaceChildren(...CR.map(([k,nm,help])=>{const tr=document.createElement('tr');tr.innerHTML='<td>'+nm+'<br><span style="font-size:12px;color:var(--text2)">'+help+'</span></td><td><span class="dots" aria-hidden="true">'+dots(d.sc[k])+'</span> <span class="sr-only">'+d.sc[k]+' out of 5</span></td>';return tr}));
+$('fsCard').hidden=!d.fs;if(d.fs)$('fsList').innerHTML=d.fs.map(x=>'<li>'+x+'</li>').join('');
+renderRank();history.replaceState(null,'','#'+(cur+1));dirty=true}
 const T=new THREE.Vector3(1.6,0.7,4.5);let th=0.75,ph=0.95,r=13;
 function cam(){C.position.set(T.x+r*Math.sin(ph)*Math.sin(th),T.y+r*Math.cos(ph),T.z+r*Math.sin(ph)*Math.cos(th));C.lookAt(T);dirty=true}
 function size(){const w=W.clientWidth,h=W.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();dirty=true}
