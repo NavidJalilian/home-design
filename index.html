@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Living room – 10 layouts × 10 styles in 3D</title>
+<title>Living room – 10 new designs in 3D</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
 :root{--bg:#faf9f5;--card:#ffffff;--neutral:#efece4;--text:#1f1e1c;--text2:#6b6862;--border:rgba(0,0,0,.12);--border-strong:rgba(0,0,0,.25);
---ok-bg:#e7f3df;--ok-text:#3b6d11;--warn-bg:#faeeda;--warn-text:#854f0b;--zone:#e24b4a}
+--ok-bg:#e7f3df;--ok-text:#3b6d11;--warn-bg:#faeeda;--warn-text:#854f0b}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1c1b;--card:#262624;--neutral:#2c2b29;--text:#ecebe7;--text2:#a5a29b;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.25);
 --ok-bg:#27391a;--ok-text:#b5d98c;--warn-bg:#3d2d12;--warn-text:#f0c77a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
 main{max-width:860px;margin:0 auto;padding:32px 20px 48px}
 h1{font-size:24px;font-weight:500;margin:0 0 6px}
+h3{font-size:15px;font-weight:500;margin:18px 0 4px}
 .sub{color:var(--text2);margin:0 0 20px;font-size:15px}
 #wrap{position:relative;width:100%;height:min(62vh,520px);touch-action:none;cursor:grab;border-radius:12px;overflow:hidden;background:var(--neutral)}
 #wrap:active{cursor:grabbing}
@@ -24,73 +25,67 @@ button:focus-visible{outline:2px solid #378add;outline-offset:2px}
 .tag{font-size:12px;padding:3px 10px;border-radius:8px}
 .lbl{color:var(--text2)}
 .info p{margin:0}
-.facts{margin-top:28px;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:14px;color:var(--text2)}
+.card{margin-top:20px;padding:16px 20px;background:var(--card);border:1px solid var(--border);border-radius:12px;font-size:14px}
+.facts{color:var(--text2)}
 .facts ul{margin:6px 0 0;padding-left:20px}
-.sw{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);margin:4px 14px 4px 0}.sw i{width:18px;height:18px;border-radius:5px;border:1px solid var(--border-strong);display:inline-block}
-table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}th{font-weight:500;color:var(--text2)}
-h3{font-size:15px;font-weight:500;margin:18px 0 4px}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text2);margin:4px 14px 4px 0}
+.sw i{width:18px;height:18px;border-radius:5px;border:1px solid var(--border-strong);display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:6px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:500;color:var(--text2)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
-<h1>Living room: 10 layouts × 10 styles</h1>
-<p class="sub">Pick a furniture layout and a colour style separately, so you can try any mix. Arrow keys change the layout. Drag to turn the room, scroll or pinch to zoom.</p>
-<h2 class="sr-only">3D model of a roughly 4.85 by 9 metre living room with ten furniture layouts and ten colour styles.</h2>
+<h1>Living room: 10 new designs</h1>
+<p class="sub">Each design is a complete redecoration: its own layout, furniture, colours and shopping list. Use the arrows (or your arrow keys) to switch. Drag to turn the room, scroll or pinch to zoom.</p>
+<h2 class="sr-only">3D model of a 4.85 by 9 metre living room with an open kitchen, showing ten complete design ideas.</h2>
 <div id="wrap"></div>
 <div class="row">
-<span class="lbl" style="font-size:13px;min-width:48px">Layout</span>
-<button id="prev" aria-label="Previous layout"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+<button id="prev" aria-label="Previous design"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
 <span id="count" style="font-size:13px;color:var(--text2);min-width:52px;text-align:center">1 / 10</span>
-<button id="next" aria-label="Next layout"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+<button id="next" aria-label="Next design"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
 <span id="fit" class="tag"></span>
 <span style="margin-left:auto;display:flex;gap:8px"><button id="bTop">Top view</button><button id="bReset">Reset view</button></span>
-</div>
-<div class="row">
-<span class="lbl" style="font-size:13px;min-width:48px">Style</span>
-<button id="sprev" aria-label="Previous style"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
-<span id="scount" style="font-size:13px;color:var(--text2);min-width:52px;text-align:center">1 / 10</span>
-<button id="snext" aria-label="Next style"><i class="ti ti-arrow-right" aria-hidden="true"></i></button>
-<span id="sname" style="font-size:14px;font-weight:500"></span>
 </div>
 <div class="info" style="margin-top:16px">
 <p id="name" style="font-size:18px;font-weight:500"></p>
 <p id="idea" style="font-size:15px;color:var(--text2);margin-top:4px"></p>
-<p style="font-size:15px;margin-top:10px"><span class="lbl">Principle: </span><span id="pr"></span></p>
+<p style="font-size:15px;margin-top:10px"><span class="lbl">Why it works: </span><span id="why"></span></p>
 <p style="font-size:15px;margin-top:4px"><span class="lbl">Trade-off: </span><span id="tr"></span></p>
 </div>
-<div class="facts" style="margin-top:20px;color:var(--text)">
-<p id="s_title" style="font-size:18px;font-weight:500;margin:0"></p>
-<p id="s_idea" style="font-size:15px;color:var(--text2);margin:4px 0 0"></p>
-<h3>Why it works</h3><p id="s_why" style="margin:0;font-size:15px"></p>
-<h3>Colours</h3><div id="s_pal"></div>
+<div class="card">
+<h3 style="margin-top:0">Colours</h3><div id="pal"></div>
 <h3>What to buy</h3>
-<table><thead><tr><th scope="col">Item</th><th scope="col">Cost (estimate)</th><th scope="col">Cheaper option</th></tr></thead><tbody id="s_buy"></tbody></table>
-<h3>Lighting</h3><p id="s_light" style="margin:0;font-size:15px"></p>
+<table><thead><tr><th scope="col">Item</th><th scope="col">Cost (estimate)</th><th scope="col">Cheaper option</th></tr></thead><tbody id="buy"></tbody></table>
+<h3>Lighting</h3><p id="light" style="margin:0;font-size:15px"></p>
 </div>
-<div class="facts">
-<strong style="color:var(--text);font-weight:500">Sizes used</strong>
+<div class="card facts">
+<strong style="color:var(--text);font-weight:500">The room</strong>
 <ul>
-<li>Room: 4.85 m wide (about 5 m along the fireplace and window wall) × 9 m long. The far end is split: a 3.2 m section that is 80 cm deeper, and a 1.65 m section with a 1 m doorway. About 42 m².</li>
-<li>Fireplace: across the corner, about 1.2 m along the window wall and 75 cm down the side wall (read from your sketch). Two 1 m windows start right after it.</li>
-<li>3-seater: 180 × 80 cm. Single seat: 70 × 80 cm.</li>
-<li>Dining: 1.8 × 0.9 m table with 6 armchairs (assumed about 50 × 50 cm each), 75 cm behind chairs, 70 cm+ walkways.</li>
-<li>Pink floor zone: keep seats and rugs out of it (about 1 m in front of the gas fireplace).</li>
-<li>Screw tall shelves and cabinets to the wall (earthquake safety).</li>
+<li>4.85 m wide (about 5 m along the fireplace wall) × 9 m long. The far end is split: a 3.2 m part that is 80 cm deeper, and a 1.65 m part with the door to the bedrooms. About 42 m².</li>
+<li>Kitchen: fully open to the room along about 2.85 m of the left wall, right after the fireplace. Its own size is not measured; the model shows it about 2 m deep.</li>
+<li>Entrance door: on the left wall just after the kitchen opening, about 1 m wide (position read from your sketch).</li>
+<li>Door to the bedrooms: left end of the 1.65 m wall: 25 cm wall, 1 m door, 40 cm wall.</li>
+<li>Windows: two, about 95 cm each, at the right end of the fireplace wall.</li>
+<li>Fireplace: across the corner, about 1.2 m along the top wall and 75 cm down the side wall (estimated from your sketch). Pink floor zone = about 1 m kept clear in front of it.</li>
+<li>Every design keeps a clear walk of at least 90 cm from the entrance to the kitchen and to the bedroom door.</li>
 </ul>
 </div>
-<div class="facts">
-<strong style="color:var(--text);font-weight:500">Design rules every style follows</strong>
+<div class="card facts">
+<strong style="color:var(--text);font-weight:500">Design rules every idea follows</strong>
 <ul>
-<li><b>60 / 30 / 10 colour split:</b> about 60% one main colour (walls, big floor areas), 30% a second (sofa, rug, wood), 10% an accent (cushions, art, one chair). It keeps a room calm but not flat.</li>
-<li><b>Light walls in the deep half:</b> daylight only enters from the 5 m fireplace wall, and the room is 9 m long. Pale walls bounce that light towards the dining end. Dark colour is only used near the windows, where light is strongest.</li>
-<li><b>Repeat each colour at least three times</b> around the room, so it looks planned, not random. Use at most two or three wood tones.</li>
-<li><b>Three layers of light:</b> ceiling light for general use, lamps for reading and evenings, and small accent lights. Warm white bulbs (2700–3000 K) for a living room.</li>
-<li><b>Rug size:</b> at least the front legs of every seat sit on the rug. Under the dining table, the rug should reach 60 cm past the table edge, or skip it.</li>
-<li><b>Clearances:</b> 90 cm for the main walk from the door; 60 cm minimum elsewhere; coffee table 40–45 cm from the sofa and about two thirds its length; 75–90 cm behind dining chairs.</li>
-<li><b>Heights:</b> pendant bottoms 75–85 cm above the dining table; TV screen centre about 100–110 cm off the floor; curtain rod 10–15 cm above the window and 15–25 cm wider on each side.</li>
-<li><b>Get a licensed pro for:</b> new ceiling points or sockets (electrician), and anything on or around the gas fireplace, such as a new surround or mantel (gas fitter; check the heat clearances in the fireplace manual).</li>
-<li>All costs are rough estimates: <b>$</b> low, <b>$$</b> medium, <b>$$$</b> high, for your area. The page does not know your local prices or currency.</li>
+<li><b>60 / 30 / 10 colour split:</b> about 60% one main colour (walls), 30% a second (big furniture, rug, wood), 10% an accent (cushions, art, one chair).</li>
+<li><b>Light walls in the deep half:</b> daylight only comes from the two windows at one end of a 9 m room. Pale walls bounce it towards the far end.</li>
+<li><b>Repeat each colour at least three times</b>; use at most two or three wood tones.</li>
+<li><b>Three layers of light:</b> ceiling, lamps, and accent lights; warm white bulbs (2700–3000 K).</li>
+<li><b>Rug size:</b> at least the front legs of every seat on the rug.</li>
+<li><b>Clearances:</b> 90 cm main walks, 60 cm minimum elsewhere; coffee table 40–45 cm from the sofa; 75 cm or more behind dining chairs where people pass.</li>
+<li><b>Heights:</b> pendant bottoms 75–85 cm above the table; TV screen centre about 100–110 cm off the floor; TV distance about 1.5–2.5 × the screen size.</li>
+<li><b>Screw tall shelves and cabinets to the wall</b> (earthquake safety).</li>
+<li><b>Get a licensed pro for:</b> new ceiling points or sockets (electrician), and anything on or around the gas fireplace (gas fitter).</li>
+<li>Costs are rough levels, not prices: <b>$</b> low, <b>$$</b> medium, <b>$$$</b> high for your area.</li>
 </ul>
 </div>
 </main>
@@ -103,159 +98,203 @@ S.add(new THREE.HemisphereLight(0xffffff,0xb8a690,0.75));
 const sun=new THREE.DirectionalLight(0xfff4e0,0.55);sun.position.set(3,6,15);S.add(sun);
 const fl=new THREE.DirectionalLight(0xffffff,0.25);fl.position.set(-4,5,-3);S.add(fl);
 const L=c=>new THREE.MeshLambertMaterial({color:c});
-const M={feat:L(0xEEE7DB),wall:L(0xEEE7DB),floor:L(0xC9A77E),sofa:L(0xD6CCBB),chair:L(0xC8B9A2),wood:L(0xC49A6C),stone:L(0xDDD6CA),c1:L(0x9DAF89),c2:L(0xD8C3A5),metal:L(0x2E2E2E),shade:L(0xF2EBDF),pot:L(0xD9CBB5),bed:L(0xFBF8F2),ott:L(0xA88F72),book1:L(0x8E6E53),book2:L(0x7F927A),dark:L(0x1d1d1d),leaf:L(0x5f8a4e),leaf2:L(0x4a7340),hall:L(0xb89a74),sky:new THREE.MeshBasicMaterial({color:0xd4e6f0}),flame:new THREE.MeshBasicMaterial({color:0xff8a3d}),zone:new THREE.MeshBasicMaterial({color:0xE24B4A,transparent:true,opacity:0.18})};
+const M={feat:L(0xEEE7DB),wall:L(0xEEE7DB),floor:L(0xC9A77E),sofa:L(0xD6CCBB),chair:L(0xC8B9A2),wood:L(0xC49A6C),stone:L(0xDDD6CA),c1:L(0x9DAF89),c2:L(0xD8C3A5),metal:L(0x2E2E2E),shade:L(0xF2EBDF),pot:L(0xD9CBB5),bed:L(0xFBF8F2),ott:L(0xA88F72),book1:L(0x8E6E53),book2:L(0x7F927A),dark:L(0x1d1d1d),leaf:L(0x5f8a4e),leaf2:L(0x4a7340),door:L(0x9b7653),hall:L(0xb89a74),
+kfloor:L(0xD9D4CC),kc:L(0xE9E6E0),curtain:new THREE.MeshLambertMaterial({color:0xF4EFE6,side:THREE.DoubleSide}),
+sky:new THREE.MeshBasicMaterial({color:0xd4e6f0}),flame:new THREE.MeshBasicMaterial({color:0xff8a3d}),zone:new THREE.MeshBasicMaterial({color:0xE24B4A,transparent:true,opacity:0.18})};
 function plane(w,h,x,y,z,ry,m){const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);p.position.set(x,y,z);p.rotation.y=ry;S.add(p);return p}
 function bx(w,h,d,x,y,z,m,par){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y+h/2,z);(par||F).add(b);return b}
 function cy(rt,rb,h,x,y,z,m,par){const b=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,28),m);b.position.set(x,y+h/2,z);(par||F).add(b);return b}
 function bl(r,x,y,z,m,par){const b=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),m);b.position.set(x,y,z);(par||F).add(b)}
 function flat(pts,m,y){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],-p[1]):s.moveTo(p[0],-p[1]));const f=new THREE.Mesh(new THREE.ShapeGeometry(s),m);f.rotation.x=-Math.PI/2;f.position.y=y;S.add(f)}
-// Room plan (metres). x = across, z = along the room. Fireplace corner is (0,0).
-// Top wall (fireplace + windows) about 5 m. Right wall 9 m. Bottom: 3.2 m section is 80 cm deeper
-// than the 1.65 m section, which holds the 1 m doorway.
+
+// ---- Room plan (metres). x = across (0 = left wall), z = along the room (0 = fireplace wall). ----
 const RW=3.2+1.65, DEP=9, NOOK=0.8, LD=DEP-NOOK, STEP=1.65;
-const FX=1.2, FZ=0.75;                      // fireplace diagonal: 1.2 m along the top wall, 0.75 m down the left wall
+const FX=1.2, FZ=0.75;                        // fireplace diagonal: 1.2 m along the top wall, 0.75 m down the left wall
 const FPA=Math.atan2(FZ,FX), FN=[Math.sin(FPA),Math.cos(FPA)], FT=[FN[1],-FN[0]], FM=[FX/2,FZ/2];
 function fpAt(d,s){return [FM[0]+FN[0]*d+FT[0]*s, FM[1]+FN[1]*d+FT[1]*s]}  // d metres out from the fireplace, s metres along it
-const DOOR0=0.4, DOOR1=1.4;                 // doorway in the 1.65 m wall: 40 cm wall, 1 m door, 25 cm wall
-const DX=3.05, DZ=7.1;                      // dining table centre, in the deeper end near the door
+const KZ1=3.6, KW=2.0;                        // kitchen: open along the left wall from the fireplace to z=3.6; about 2 m deep (not measured)
+const ED0=3.85, ED1=4.85;                     // entrance door on the left wall
+const DOOR0=0.25, DOOR1=1.25;                 // bedroom door in the 1.65 m wall: 25 cm wall, 1 m door, 40 cm wall
+const WIN=[3.225,4.275];                      // centres of the two 95 cm windows, ending 10 cm from the right wall
 flat([[FX,0],[RW,0],[RW,DEP],[STEP,DEP],[STEP,LD],[0,LD],[0,FZ]],M.floor,0);
-const FL=Math.hypot(FX,FZ)/2;flat([[0,FZ],[FX,0],fpAt(1,FL),fpAt(1,-FL)],M.zone,0.005);  // 1 m keep-clear zone
-plane(Math.hypot(FX,FZ),2.8,FM[0],1.4,FM[1],FPA,M.feat);
-plane(LD-FZ,2.8,0,1.4,(LD+FZ)/2,Math.PI/2,M.wall);
+const FL=Math.hypot(FX,FZ)/2;flat([[0,FZ],[FX,0],fpAt(1,FL),fpAt(1,-FL)],M.zone,0.005);
+plane(FL*2,2.8,FM[0],1.4,FM[1],FPA,M.feat);
 plane(RW-FX,2.8,(RW+FX)/2,1.4,0,0,M.wall);
-[FX+0.55,FX+1.65].forEach(x=>plane(1.0,1.4,x,1.6,0.01,0,M.sky));
+WIN.forEach(x=>plane(0.95,1.4,x,1.6,0.01,0,M.sky));
 plane(DEP,2.8,RW,1.4,DEP/2,-Math.PI/2,M.wall);
 plane(RW-STEP,2.8,(RW+STEP)/2,1.4,DEP,Math.PI,M.wall);
 plane(NOOK,2.8,STEP,1.4,LD+NOOK/2,Math.PI/2,M.wall);
 plane(DOOR0,2.8,DOOR0/2,1.4,LD,Math.PI,M.wall);plane(STEP-DOOR1,2.8,(STEP+DOOR1)/2,1.4,LD,Math.PI,M.wall);plane(DOOR1-DOOR0,0.7,(DOOR0+DOOR1)/2,2.45,LD,Math.PI,M.wall);
 bx(DOOR1-DOOR0,0.01,1.5,(DOOR0+DOOR1)/2,0,LD+0.75,M.hall,S);plane(1.5,2.8,DOOR0,1.4,LD+0.75,Math.PI/2,M.wall);plane(1.5,2.8,DOOR1,1.4,LD+0.75,-Math.PI/2,M.wall);
+plane(LD-KZ1,2.8,0,1.4,(LD+KZ1)/2,Math.PI/2,M.wall);
+plane(ED1-ED0,2.1,0.012,1.05,(ED0+ED1)/2,Math.PI/2,M.door);
+// open kitchen
+flat([[-KW,FZ],[0,FZ],[0,KZ1],[-KW,KZ1]],M.kfloor,0.002);
+plane(KZ1-FZ,2.8,-KW,1.4,(FZ+KZ1)/2,Math.PI/2,M.wall);plane(KW,2.8,-KW/2,1.4,FZ,0,M.wall);plane(KW,2.8,-KW/2,1.4,KZ1,Math.PI,M.wall);
+{const z0=FZ+0.05,z1=KZ1-0.75;bx(0.6,0.88,z1-z0,-KW+0.3,0,(z0+z1)/2,M.kc,S);bx(0.62,0.04,z1-z0,-KW+0.31,0.88,(z0+z1)/2,M.dark,S);bx(0.35,0.7,z1-z0,-KW+0.18,1.5,(z0+z1)/2,M.kc,S);bx(0.65,1.9,0.65,-KW+0.33,0,KZ1-0.38,M.kc,S)}
 const fp=new THREE.Group();fp.position.set(FM[0],0,FM[1]);fp.rotation.y=FPA;S.add(fp);
 bx(1.3,1.05,0.25,0,0,0.12,M.stone,fp);bx(0.75,0.45,0.02,0,0.2,0.255,M.dark,fp);bx(0.55,0.12,0.01,0,0.24,0.27,M.flame,fp);bx(1.45,0.06,0.32,0,1.05,0.14,M.wood,fp);
-function rugTex(base='#E4D9C6',line='#C9B89C'){const c=document.createElement('canvas');c.width=512;c.height=704;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,512,704);g.strokeStyle=line;g.lineWidth=10;g.strokeRect(24,24,464,656);g.lineWidth=3;for(let y=64;y<650;y+=28){g.beginPath();g.moveTo(52,y);g.lineTo(460,y);g.stroke()}return new THREE.CanvasTexture(c)}
-M.rug=new THREE.MeshLambertMaterial({map:rugTex()});
+function rugTex(base,line){const c=document.createElement('canvas');c.width=512;c.height=704;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,512,704);g.strokeStyle=line;g.lineWidth=10;g.strokeRect(24,24,464,656);g.lineWidth=3;for(let y=64;y<650;y+=28){g.beginPath();g.moveTo(52,y);g.lineTo(460,y);g.stroke()}return new THREE.CanvasTexture(c)}
+M.rug=new THREE.MeshLambertMaterial({map:rugTex('#E4D9C6','#C9B89C')});
 let F=new THREE.Group();S.add(F);
+
+// ---- Furniture. f = the direction a piece faces: Sf toward the far end, Nf toward the fireplace wall, Ef right, Wf left. ----
 const Wf=-Math.PI/2,Ef=Math.PI/2,Nf=Math.PI,Sf=0;
-function G(x,z,f){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=f;F.add(g);return g}
+function G(x,z,f,par){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=f||0;(par||F).add(g);return g}
 function face(x,z,tx,tz){return Math.atan2(tx-x,tz-z)}
 function rug(x,z,w,d,f=0){const g=G(x,z,f);const p=new THREE.Mesh(new THREE.PlaneGeometry(w,d),M.rug);p.rotation.x=-Math.PI/2;p.position.y=0.012;g.add(p)}
 function sofa(x,z,len,f,dep=0.8){const g=G(x,z,f);bx(len,0.42,dep,0,0,0,M.sofa,g);bx(len,0.42,0.18,0,0.42,-dep/2+0.09,M.sofa,g);bx(0.15,0.2,dep,-len/2+0.075,0.42,0,M.sofa,g);bx(0.15,0.2,dep,len/2-0.075,0.42,0,M.sofa,g);
 bx(0.38,0.34,0.13,-len*0.22,0.42,-dep/2+0.25,M.c1,g);bx(0.38,0.34,0.13,len*0.22,0.42,-dep/2+0.25,M.c2,g);return g}
 function sectional(x,z,len,f){const g=sofa(x,z,len,f);bx(0.8,0.42,0.75,len/2-0.4,0,0.775,M.sofa,g);return g}
 function single(x,z,f){const g=G(x,z,f);bx(0.7,0.42,0.8,0,0,0,M.chair,g);bx(0.7,0.45,0.15,0,0.42,-0.325,M.chair,g);bx(0.11,0.2,0.8,0.295,0.42,0,M.chair,g);bx(0.11,0.2,0.8,-0.295,0.42,0,M.chair,g);bx(0.3,0.28,0.12,0,0.42,-0.2,M.c1,g)}
-function chair(x,z,f){const g=G(x,z,f);bx(0.5,0.05,0.5,0,0.43,0,M.wood,g);bx(0.5,0.42,0.05,0,0.48,-0.225,M.wood,g);bx(0.04,0.04,0.42,0.23,0.68,0,M.wood,g);bx(0.04,0.04,0.42,-0.23,0.68,0,M.wood,g);[[-0.22,-0.22],[0.22,-0.22],[-0.22,0.22],[0.22,0.22]].forEach(([a,b])=>bx(0.04,0.43,0.04,a,0,b,M.wood,g));[[-0.23,0.18],[0.23,0.18]].forEach(([a,b])=>bx(0.03,0.25,0.03,a,0.45,b,M.wood,g))}
-function rectTable(x,z,w,d){bx(w,0.04,d,x,0.72,z,M.wood);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>bx(0.05,0.72,0.05,x+a*(w/2-0.06),0,z+b*(d/2-0.06),M.wood))}
+function chair(x,z,f,par){const g=G(x,z,f,par);bx(0.5,0.05,0.5,0,0.43,0,M.wood,g);bx(0.5,0.42,0.05,0,0.48,-0.225,M.wood,g);[[-0.22,-0.22],[0.22,-0.22],[-0.22,0.22],[0.22,0.22]].forEach(([a,b])=>bx(0.04,0.43,0.04,a,0,b,M.wood,g))}
+function dining(x,z,f,len,dep,per,ends){const g=G(x,z,f);bx(len,0.04,dep,0,0.72,0,M.wood,g);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>bx(0.05,0.72,0.05,a*(len/2-0.08),0,b*(dep/2-0.08),M.wood,g));
+const sp=len/Math.max(per,1);for(let i=0;i<per;i++){const a=-len/2+sp*(i+0.5);chair(a,-dep/2-0.3,Sf,g);chair(a,dep/2+0.3,Nf,g)}
+if(ends){chair(-len/2-0.3,0,Ef,g);chair(len/2+0.3,0,Wf,g)}}
+function roundDining(x,z,r,n,a0=0){cy(r,r,0.04,x,0.72,z,M.wood);cy(0.06,0.06,0.72,x,0,z,M.wood);cy(0.28,0.28,0.03,x,0,z,M.wood);
+for(let i=0;i<n;i++){const a=a0+i*2*Math.PI/n,cx=x+Math.sin(a)*(r+0.28),cz=z+Math.cos(a)*(r+0.28);chair(cx,cz,face(cx,cz,x,z))}pendant(x,z)}
 function pendant(x,z){cy(0.006,0.006,0.75,x,2.05,z,M.dark);cy(0.12,0.28,0.25,x,1.8,z,M.shade)}
-function dining6(x,z){rectTable(x,z,1.8,0.9);[-0.6,0,0.6].forEach(a=>{chair(x+a,z-0.75,Sf);chair(x+a,z+0.75,Nf)});pendant(x-0.45,z);pendant(x+0.45,z)}
-function dining4(x,z){rectTable(x,z,1.6,0.9);[-0.4,0.4].forEach(a=>{chair(x+a,z-0.75,Sf);chair(x+a,z+0.75,Nf)});pendant(x,z)}
 function coffee(x,z,w,d){bx(w,0.4,d,x,0,z,M.wood)}
 function coffeeR(x,z,r){cy(r,r,0.4,x,0,z,M.wood)}
+function sideT(x,z){cy(0.22,0.22,0.5,x,0,z,M.wood)}
 function pouf(x,z,r,m){cy(r,r*0.92,0.42,x,0,z,m||M.c2)}
-function tv(z){bx(0.06,0.72,1.25,0.06,0.85,z,M.dark);bx(0.42,0.45,1.8,0.21,0,z,M.wood)}
-function sideboard(z,len){bx(0.45,0.8,len,0.23,0,z,M.wood);cy(0.07,0.09,0.3,0.23,0.8,z-len/4,M.pot)}
-function shelves(z,len,h){bx(0.35,h,len,0.18,0,z,M.wood);for(let y=0.4;y<h-0.1;y+=0.38){bx(0.01,0.025,len-0.04,0.36,y,z,M.dark);for(let k=0;k<len/0.5-1;k++)if((k+Math.round(y*10))%3)bx(0.22,0.26,0.32,0.2,y+0.03,z-len/2+0.3+k*0.5,(k%2)?M.book1:M.book2)}}
+function tvOn(x,z,f,len){const g=G(x,z,f);bx(len,0.45,0.42,0,0,0,M.wood,g);bx(1.45,0.84,0.05,0,0.62,-0.12,M.dark,g)}
+function cab(x,z,f,len,h=0.8,d=0.45){const g=G(x,z,f);bx(len,h,d,0,0,0,M.wood,g);cy(0.07,0.09,0.3,-len/4,h,0,M.pot,g)}
+function shelf(x,z,f,len,h,d=0.35){const g=G(x,z,f);bx(len,h,0.02,0,0,-d/2+0.01,M.wood,g);bx(0.03,h,d,-len/2,0,0,M.wood,g);bx(0.03,h,d,len/2,0,0,M.wood,g);
+for(let y=0,r=0;y<h;y+=0.38,r++){bx(len,0.025,d,0,y,0,M.wood,g);if(y+0.3<h)for(let k=0;k<len/0.5-1;k++)if((k+r)%3)bx(0.3,0.26,d-0.08,-len/2+0.3+k*0.5,y+0.025,0.02,(k%2)?M.book1:M.book2,g)}}
+function desk(x,z,f,len){const g=G(x,z,f);bx(len,0.04,0.7,0,0.72,0,M.wood,g);bx(0.04,0.72,0.66,-len/2+0.04,0,0,M.wood,g);bx(0.04,0.72,0.66,len/2-0.04,0,0,M.wood,g);bx(0.55,0.33,0.02,0,0.8,-0.2,M.dark,g)}
+function daybed(x,z,f,len){const g=G(x,z,f);bx(len,0.35,0.9,0,0,0,M.wood,g);bx(len-0.06,0.16,0.86,0,0.35,0,M.bed,g);[-1,0,1].forEach((a,i)=>bx(0.5,0.4,0.14,a*len/3,0.51,-0.33,i%2?M.c1:M.c2,g))}
+function curtain(x,z,w){const p=new THREE.Mesh(new THREE.PlaneGeometry(w,2.5),M.curtain);p.position.set(x,1.25,z);F.add(p)}
 function lamp(x,z){cy(0.15,0.15,0.03,x,0,z,M.metal);cy(0.015,0.015,1.45,x,0,z,M.metal);cy(0.15,0.22,0.3,x,1.42,z,M.shade)}
 function plant(x,z,s=1){cy(0.17*s,0.13*s,0.35*s,x,0,z,M.pot);bl(0.3*s,x,0.72*s,z,M.leaf);bl(0.22*s,x+0.08*s,1.05*s,z-0.05*s,M.leaf2)}
 function bench(x,z,len,f,dep){const g=G(x,z,f);bx(len,0.42,dep,0,0,0,M.wood,g);bx(len-0.04,0.06,dep-0.04,0,0.42,0,M.c2,g);bx(len,0.35,0.06,0,0.48,-dep/2+0.03,M.c2,g)}
-function sit(){rug(2.2,2.85,1.8,2.3);tv(2.1);sofa(3.0,2.1,1.8,Wf)}
-function twoSingles(){single(1.45,3.45,face(1.45,3.45,0.9,1.0));single(2.35,3.5,face(2.35,3.5,1.5,1.3))}
+function entry(z){cab(0.18,z,Ef,1.1,0.9,0.35)}   // narrow shoe/coat cabinet by the front door
+
+// ---- Colour palettes. Keys are material names; feat = the fireplace wall (defaults to the wall colour). ----
+const P={
+warm:{wall:'#F1ECE3',floor:'#C8A27A',wood:'#C49A6C',sofa:'#D9CFBF',chair:'#CBB9A0',stone:'#E2DBCF',c1:'#8E9A6B',c2:'#D8C3A5',shade:'#F2EBDF',pot:'#D9CBB5',metal:'#2E2E2E',rug:['#E6DCCB','#CDBDA3']},
+nordic:{wall:'#F6F5F1',floor:'#D9C4A3',wood:'#D8BE95',sofa:'#CFCBC4',chair:'#BDB6AA',stone:'#EDEAE4',c1:'#9BB0C1',c2:'#E8DCC8',shade:'#F7F4EE',pot:'#E4DED3',metal:'#3A3A3A',rug:['#EEEAE2','#D5CFC4']},
+mid:{wall:'#EDE6D8',floor:'#B98B5E',wood:'#7B5236',sofa:'#C9BFAE',chair:'#B5733F',stone:'#D7CBB8',c1:'#C9A03B',c2:'#B5643C',shade:'#F1E6CF',pot:'#C98F5E',metal:'#B8975A',rug:['#E3D5BC','#B88A4A']},
+earth:{wall:'#E8DCCB',floor:'#B38A62',wood:'#A0714A',sofa:'#D8C7AE',chair:'#B5794F',stone:'#CDB59A',c1:'#B4623F',c2:'#E7D3B5',shade:'#EEDFC8',pot:'#C47A52',metal:'#3B2F28',rug:['#D9B99A','#A8673F']},
+classic:{wall:'#E3DED6',floor:'#A98A6A',wood:'#8A6B52',sofa:'#CFC7BB',chair:'#A89F92',stone:'#D9D4CC',c1:'#3E4D63',c2:'#E9E3D9',shade:'#F0ECE5',pot:'#C9C2B6',metal:'#2E2E2E',rug:['#DAD3C8','#B7AD9F']},
+tonal:{wall:'#E6DED3',floor:'#B9A58E',wood:'#8C7663',sofa:'#D4C8B8',chair:'#A8988A',stone:'#D9CFC2',c1:'#8C7A6A',c2:'#C9BBAA',shade:'#EDE6DC',pot:'#BFAE9B',metal:'#5A4D42',rug:['#DDD3C6','#BFB2A2']},
+dark:{feat:'#2F3F3E',wall:'#ECE7DE',floor:'#A57E57',wood:'#7A5338',sofa:'#CFC3B0',chair:'#6E4E3A',stone:'#3A3A38',c1:'#3F5150',c2:'#C9A46A',shade:'#EFE6D6',pot:'#C9A46A',metal:'#B8975A',rug:['#D9CCB6','#3F5150']},
+blue:{wall:'#EEF0EE',floor:'#CDB290',wood:'#C9A97E',sofa:'#E4DED2',chair:'#8FA4B8',stone:'#E5E2DB',c1:'#2F4E6E',c2:'#D9C29E',shade:'#F2EFE8',pot:'#6F8BA6',metal:'#3A3A3A',rug:['#E6E1D6','#6F8BA6']},
+green:{wall:'#E4E6DC',floor:'#C4A27C',wood:'#B58E62',sofa:'#DCD6C7',chair:'#9AA58A',stone:'#DCD8CC',c1:'#6E8460',c2:'#E8DCC4',shade:'#EFEDE3',pot:'#D6CBB6',metal:'#3A3A3A',rug:['#E2DFD2','#9AA58A']},
+ind:{wall:'#D9D7D2',floor:'#8C7A68',wood:'#5E4B3C',sofa:'#8F8D88',chair:'#8E5A35',stone:'#A9A7A2',c1:'#B8865A',c2:'#D7D3CB',shade:'#2E2E2E',pot:'#7F7C77',metal:'#1F1F1F',rug:['#C9C6BF','#8D8A84']}
+};
 const OK='ok',TI='tight';
 const D=[
-{n:'1. Classic set',fit:OK,idea:'3-seater facing the TV, two singles facing the fireplace, your 1.8 m table with 6 chairs in the deeper end by the door.',p:'Conversation circle: every seat is within about 2.5 m of the others.',t:'A coffee table between three seats can feel busy. Keep it small.',b(){sit();coffee(1.9,2.15,0.6,0.9);twoSingles();dining6(DX,DZ);sideboard(5.6,1.6);lamp(3.75,0.4);plant(0.35,4.1)}},
-{n:'2. Corner sofa (different product)',fit:OK,idea:'An L-shaped sofa instead of your set, plus your 6-seat table.',p:'One large piece looks calmer than many small ones.',t:'Not your set. Hard to rearrange and heavy to move.',b(){rug(2.35,2.5,1.7,2.0);tv(2.0);sectional(3.0,2.0,2.2,Wf);coffeeR(2.05,1.8,0.35);dining6(DX,DZ);sideboard(5.6,1.6);lamp(0.35,4.1)}},
-{n:'3. Set with an ottoman',fit:OK,idea:'Your 3-seater and two singles around a soft round ottoman, plus your 6-seat table.',p:'Soft centre: footrest, extra seat and table in one, with no sharp corners.',t:'Needs a tray on top for cups.',b(){sit();pouf(1.95,2.15,0.45,M.ott);bx(0.4,0.02,0.3,1.95,0.42,2.15,M.wood);twoSingles();dining6(DX,DZ);sideboard(5.6,1.6);lamp(3.75,0.4);plant(0.35,4.1)}},
-{n:'4. Guest sofa bed (different product)',fit:TI,idea:'A sofa that opens into a double bed (shown open). Coffee table rolls to the wall. Your 6-seat table fits.',p:'Dual-use furniture: one piece does two jobs.',t:'Not your set. No room for the singles here, so they go to the office.',b(){tv(2.4);sofa(3.05,2.4,2.0,Wf,0.95);bx(1.95,0.08,1.5,2.45,0.42,2.4,M.bed);bx(0.45,0.12,0.6,3.15,0.5,2.05,M.bed);bx(0.45,0.12,0.6,3.15,0.5,2.75,M.bed);cy(0.22,0.22,0.5,3.05,0,1.1,M.wood);coffee(0.45,3.75,0.5,0.8);dining6(DX,DZ);sideboard(5.9,1.2)}},
-{n:'5. Bench in the 80 cm recess',fit:OK,idea:'Your set plus a built-in storage bench along the back of the 80 cm recess. Your 1.8 m table with 3 chairs on the room side.',p:'Built-ins use edge space chairs waste, and hide storage.',t:'Needs a carpenter. 3 of your 6 dining chairs go spare.',b(){sit();coffee(1.9,2.15,0.6,0.9);single(1.9,3.45,face(1.9,3.45,0.8,1.0));bench(3.25,DEP-0.25,2.8,Nf,0.5);rectTable(3.25,7.95,1.8,0.9);[2.65,3.25,3.85].forEach(x=>chair(x,7.2,Sf));pendant(2.8,7.95);pendant(3.7,7.95);sideboard(4.9,1.2);lamp(3.75,0.4);plant(0.35,7.8,0.8)}},
-{n:'6. Work desk in the living room',fit:OK,idea:'Set plus one single, and a desk on the solid wall for when your parents use the office.',p:'Zoning: each activity has its own spot.',t:'A desk in the living room is always on show, so keep it tidy or add a cabinet.',b(){sit();coffee(1.9,2.15,0.6,0.9);single(2.1,3.45,face(2.1,3.45,1.0,1.0));bx(0.6,0.04,1.2,0.3,0.72,4.6,M.wood);bx(0.6,0.72,0.04,0.3,0,4.02,M.wood);bx(0.6,0.72,0.04,0.3,0,5.18,M.wood);chair(0.85,4.6,Wf);bx(0.22,0.02,1.1,0.11,1.35,4.6,M.wood);bx(0.22,0.02,1.1,0.11,1.7,4.6,M.wood);cy(0.05,0.07,0.35,0.15,0.76,4.15,M.metal);dining6(DX,DZ);sideboard(6.4,1.4);lamp(3.75,0.4)}},
-{n:'7. Modular sofa (different product)',fit:OK,idea:'Cube seats and poufs you can rearrange, plus your 6-seat table.',p:'Flexibility: one set of pieces, many setups.',t:'Not your set. Looks less tidy and modules can slide apart.',b(){rug(2.2,2.85,1.8,2.3);tv(2.1);[1.25,2.15,3.05].forEach((z,i)=>{const g=G(3.0,z,Wf);bx(0.9,0.42,0.8,0,0,0,M.sofa,g);bx(0.9,0.38,0.18,0,0.42,-0.31,M.sofa,g);bx(0.4,0.32,0.13,0,0.42,-0.15,i%2?M.c1:M.c2,g)});bx(0.85,0.4,0.85,1.95,0,2.15,M.sofa);bx(0.5,0.02,0.35,1.95,0.4,2.15,M.wood);pouf(1.5,3.55,0.25);pouf(2.2,3.6,0.25,M.c1);dining6(DX,DZ);sideboard(5.6,1.6);lamp(0.35,4.1)}},
-{n:'8. Dining-first',fit:OK,idea:'Your 6-seat table sits in the middle of the room with 1 m around it. Sofa and one single nearer the fireplace.',p:'Plan around what you do most: family meals when your parents visit.',t:'Smaller sitting area, only 3 + 1 seats.',b(){rug(2.25,2.4,1.6,1.8);tv(1.9);sofa(3.0,1.9,1.8,Wf);coffeeR(2.0,2.0,0.35);single(1.75,3.0,face(1.75,3.0,0.8,1.2));dining6(2.3,5.4);sideboard(5.4,1.6);plant(3.9,7.0,0.8);plant(0.35,3.9)}},
-{n:'9. Fireplace focus, no TV',fit:OK,idea:'3-seater and two singles gather around the fireplace. The TV moves to the office, and a bookshelf goes here. 6-seat table.',p:'One focal point per room, so the TV and the fire don\'t compete.',t:'No TV in the living room.',b(){rug(...fpAt(1.9,0),2.4,1.8,FPA);sofa(...fpAt(2.75,0),1.8,FPA+Math.PI);coffeeR(...fpAt(1.6,0),0.35);[1.1,-1.1].forEach(k=>{const[x,z]=fpAt(1.65,k);single(x,z,face(x,z,FM[0],FM[1]))});shelves(4.4,1.6,2.0);dining6(DX,DZ);plant(0.35,6.9)}},
-{n:'10. Storage wall',fit:OK,idea:'Your full set, plus floor-to-ceiling shelves beside the dining area and floating shelves above the TV. 6-seat table.',p:'Go vertical: storage up the wall frees the floor.',t:'Costs more, and tall shelves must be fixed to the wall for earthquakes.',b(){sit();bx(0.22,0.03,1.6,0.11,1.7,2.1,M.wood);bx(0.22,0.03,1.6,0.11,2.05,2.1,M.wood);coffee(1.9,2.15,0.6,0.9);twoSingles();shelves(5.9,2.6,2.3);dining6(DX,DZ);lamp(3.75,0.4)}}
-];
-
-// Colour styles. Each changes materials only, so any style works with any layout.
-// pal keys are material names; sw = swatches shown to the reader [hex, name, role].
-const ST=[
-{n:'Warm minimal',idea:'Few things, all of them good: warm white walls, light oak, oatmeal fabrics and one soft olive accent.',
-why:'Natural, low-contrast colours let the fireplace and the daylight be the stars. Light oak and warm white bounce light down the 9 m room, and fewer objects make a long room feel calm instead of empty.',
-pal:{wall:'#F1ECE3',floor:'#C8A27A',wood:'#C49A6C',sofa:'#D9CFBF',chair:'#CBB9A0',stone:'#E2DBCF',c1:'#8E9A6B',c2:'#D8C3A5',shade:'#F2EBDF',pot:'#D9CBB5',ott:'#B49A7C',metal:'#2E2E2E',rug:['#E6DCCB','#CDBDA3']},
+{n:'1. Dine by the kitchen, relax at the quiet end',fit:OK,pal:P.warm,
+idea:'The table sits right at the open kitchen. A big corner sofa fills the deeper end, facing a TV in the 80 cm recess. A reading chair takes the sunny window corner.',
+why:'The shortest walk from stove to table, and the TV sits as far as possible from kitchen noise and the front door. The fireplace becomes the view from the table.',
+t:'No seats face the fireplace directly; it is a backdrop more than a gathering point.',
 sw:[['#F1ECE3','Warm white','60% walls'],['#C49A6C','Light oak','30% wood'],['#D9CFBF','Oatmeal','30% fabrics'],['#8E9A6B','Olive','10% accent']],
-buy:[['Wool or wool-blend rug, about 200 × 300 cm, plain or tone-on-tone','$$','Flat-woven jute or cotton rug'],['Light oak coffee table with rounded corners','$$','Second-hand solid wood table, sanded and oiled'],['Linen curtains in warm white, floor length','$$','Ready-made cotton curtains, hemmed to length'],['Olive and sand cushion covers (4–6)','$','Covers only, keep your inserts']],
-light:'One fabric paper or linen pendant pair over the table, a floor lamp beside the sofa, and a small table lamp on the sideboard. All warm white 2700 K.'},
-{n:'Nordic light',idea:'The brightest option: near-white walls, pale ash wood, soft greys and a dusty blue accent.',
-why:'Walls with high light reflectance throw the most daylight to the far, dining end of the room. Cool-leaning colours are balanced by warm wood so it never feels clinical.',
-pal:{wall:'#F6F5F1',floor:'#D9C4A3',wood:'#D8BE95',sofa:'#CFCBC4',chair:'#BDB6AA',stone:'#EDEAE4',c1:'#9BB0C1',c2:'#E8DCC8',shade:'#F7F4EE',pot:'#E4DED3',ott:'#B9B2A6',metal:'#3A3A3A',rug:['#EEEAE2','#D5CFC4']},
+buy:[['Corner sofa with chaise, about 260 cm','$$$','3-seat sofa plus a matching footstool'],['Oak dining table 180 × 90 cm and 6 chairs','$$$','Second-hand solid wood table; chairs in one colour'],['Low TV unit 180 cm for the recess','$$','TV wall bracket and a floating shelf'],['Reading armchair and floor lamp for the window corner','$$','Second-hand armchair with a new cover'],['Wool rug 260 × 200 cm under the sofa','$$','Jute or flat-weave rug'],['Narrow shoe cabinet by the front door (35 cm deep)','$','Wall hooks and a small bench']],
+light:'Two pendants over the table, a floor lamp beside the sofa, and a reading lamp by the window chair. Warm white 2700 K.',
+b(){dining(2.1,2.7,0,1.8,0.9,3);pendant(1.65,2.7);pendant(2.55,2.7);cab(2.05,0.23,Sf,1.2);single(3.95,1.3,face(3.95,1.3,2.1,2.7));lamp(4.55,0.5);
+rug(3.1,6.9,2.6,2.2);sectional(3.1,5.9,2.6,Sf);coffeeR(3.05,7.15,0.45);single(1.6,7.1,face(1.6,7.1,3.05,7.15));tvOn(3.1,DEP-0.21,Nf,1.8);lamp(4.55,5.3);plant(4.5,4.4);entry(6.0)}},
+{n:'2. Fireside lounge by the windows, dining in the recess',fit:OK,pal:P.nordic,
+idea:'The sofa faces the fireplace wall, with a slim TV between fireplace and windows. The dining table moves into the deeper end, framed by the recess.',
+why:'Seats look at the fire, the TV and the daylight at once. The table gets its own calm "room" at the far end, away from the front door.',
+t:'The table is about 5 m from the kitchen, so more walking with plates.',
 sw:[['#F6F5F1','Soft white','60% walls'],['#D8BE95','Pale ash','30% wood'],['#CFCBC4','Light grey','30% fabrics'],['#9BB0C1','Dusty blue','10% accent']],
-buy:[['Pale grey or cream rug with a low pile','$$','Washable flat-weave rug'],['White or ash shelving unit for books and storage','$$','Flat-pack unit, screwed to the wall'],['Sheer white curtains plus blinds for privacy','$','Sheers only, if privacy is not an issue'],['Dusty-blue throw and cushion covers','$','Two cushions and one throw only']],
-light:'Simple white or opal-glass ceiling lights, an arched floor lamp over the sofa, and candles or a small lamp on the window sill. Avoid bulbs cooler than 3000 K.'},
-{n:'Mid-century modern',idea:'Walnut, slim tapered legs, cognac and mustard accents on a warm cream base.',
-why:'A classic look built on proportion: low, light-looking furniture on thin legs shows more floor, so a long room feels bigger. Walnut gives depth that balances the pale walls.',
-pal:{wall:'#EDE6D8',floor:'#B98B5E',wood:'#7B5236',sofa:'#C9BFAE',chair:'#B5733F',stone:'#D7CBB8',c1:'#C9A03B',c2:'#B5643C',shade:'#F1E6CF',pot:'#C98F5E',ott:'#8A5A36',metal:'#B8975A',rug:['#E3D5BC','#B88A4A']},
+buy:[['3-seat sofa 220 cm with washable covers','$$','Smaller 200 cm sofa'],['Armchair and a pouf','$$','Pouf only'],['Low TV unit 130 cm','$','Wall bracket and a shelf'],['Dining table 180 × 90 cm and 6 chairs','$$$','Extendable 140–180 cm table'],['Sideboard 140 cm for the right wall','$$','Flat-pack sideboard with new handles'],['Entry bench with hooks above','$','Hooks only']],
+light:'Simple opal-glass ceiling lights, two pendants over the table in the recess, a floor lamp behind the sofa. Avoid bulbs cooler than 3000 K.',
+b(){rug(2.3,2.6,2.6,2.0);tvOn(2.0,0.21,Sf,1.3);sofa(2.2,3.6,2.2,Nf);coffee(2.2,2.5,1.1,0.6);single(4.05,2.5,Wf);pouf(1.35,2.4,0.25);lamp(3.6,3.95);
+dining(3.1,7.55,0,1.8,0.9,3);pendant(2.65,7.55);pendant(3.55,7.55);cab(4.62,5.8,Wf,1.4);bench(0.25,6.2,1.2,Ef,0.4);plant(4.5,4.4)}},
+{n:'3. Two rooms in one: café corner and TV snug',fit:OK,pal:P.mid,
+idea:'A round table for four in the bright window corner, two lounge chairs by the fire, and a separate TV snug with a sofa and bookcase at the deep end.',
+why:'A 9 m room feels like a corridor unless you split it. Here the sunny half is for coffee, meals and talk, and the dim half is for screens, where low light is a plus.',
+t:'The round table seats 4 every day; for 6 you need two extra chairs.',
 sw:[['#EDE6D8','Cream','60% walls'],['#7B5236','Walnut','30% wood'],['#B5733F','Cognac','30% chairs'],['#C9A03B','Mustard','10% accent']],
-buy:[['Walnut sideboard on tapered legs','$$$','Vintage sideboard, or a white one with walnut-look legs'],['Rug with a simple geometric border','$$','Printed flat-weave rug'],['Cognac leather or velvet covers for the singles','$$','Throws in cognac over the existing seats'],['Brass floor lamp with a cream shade','$$','Black metal lamp, same shape']],
-light:'A globe or mushroom-shaped pendant over the table, a brass floor lamp, and a ceramic table lamp on the sideboard.'},
-{n:'Modern classic',idea:'Greige walls, mid-brown wood, black metal details and a navy accent. Smart and calm.',
-why:'A neutral middle-tone base hides daily wear well and matches almost any furniture you already own. Navy gives contrast without making the room dark.',
-pal:{wall:'#E3DED6',floor:'#A98A6A',wood:'#8A6B52',sofa:'#CFC7BB',chair:'#A89F92',stone:'#D9D4CC',c1:'#3E4D63',c2:'#E9E3D9',shade:'#F0ECE5',pot:'#C9C2B6',ott:'#5B6577',metal:'#2E2E2E',rug:['#DAD3C8','#B7AD9F']},
-sw:[['#E3DED6','Greige','60% walls'],['#8A6B52','Mid-brown wood','30% wood'],['#CFC7BB','Stone','30% fabrics'],['#3E4D63','Navy','10% accent']],
-buy:[['Large framed print or mirror above the sideboard','$$','Poster in a simple black frame'],['Round or oval coffee table in wood with black legs','$$','Nesting tables, which also help with guests'],['Navy velvet cushions and a navy throw','$','Cotton covers in navy'],['Black metal curtain rods, mounted high and wide','$','Plain white rods']],
-light:'Black or bronze pendants over the table, two matching table lamps for symmetry, and a picture light over the art.'},
-{n:'Earth tones',idea:'Warm sand walls, terracotta accents, rust and clay, with chunky textures.',
-why:'Warm colours make a large room feel more welcoming and closer. Texture (linen, wool, clay, wood grain) adds interest without needing more objects.',
-pal:{wall:'#E8DCCB',floor:'#B38A62',wood:'#A0714A',sofa:'#D8C7AE',chair:'#B5794F',stone:'#CDB59A',c1:'#B4623F',c2:'#E7D3B5',shade:'#EEDFC8',pot:'#C47A52',ott:'#9A5B3A',metal:'#3B2F28',rug:['#D9B99A','#A8673F']},
+buy:[['Round pedestal table, 110 cm, and 4 chairs','$$','Second-hand table; mixed vintage chairs'],['Two lounge chairs and a small side table','$$','One chair plus a pouf'],['3-seat sofa 220 cm on tapered legs','$$$','Sofa bed in the same shape'],['Walnut TV unit 180 cm','$$','White unit with walnut-look legs'],['Bookcase 160 cm wide','$','Two flat-pack bookcases, screwed to the wall'],['Globe pendant over the round table','$','Paper globe shade']],
+light:'Globe pendant over the round table, a brass floor lamp between the fireside chairs, and a low lamp in the snug.',
+b(){roundDining(3.85,1.4,0.55,4,Math.PI/4);
+{const[a,b]=fpAt(1.8,0.6);single(a,b,face(a,b,FM[0],FM[1]))}{const[a,b]=fpAt(2.3,-0.5);single(a,b,face(a,b,FM[0],FM[1]))}sideT(...fpAt(2.2,0.1));lamp(2.6,0.4);
+rug(3.0,6.9,2.4,2.6);sofa(2.05,6.9,2.2,Ef);coffee(3.2,6.9,0.6,1.1);tvOn(4.62,6.9,Wf,1.8);shelf(4.67,4.6,Wf,1.6,2.2);single(3.6,8.45,face(3.6,8.45,3.2,6.9));entry(5.6)}},
+{n:'4. The long table as part of the kitchen',fit:OK,pal:P.earth,
+idea:'A 2.2 m table with a bench runs from the kitchen into the room. A low TV console splits the room, with a corner sofa tucked into the recess behind it.',
+why:'An open kitchen works best when the table feels like part of it: cooking, homework and guests in one place. A low divider marks two zones without blocking light.',
+t:'The back of the TV console is on show from the table, so it must be finished on all sides.',
 sw:[['#E8DCCB','Sand','60% walls'],['#A0714A','Warm wood','30% wood'],['#B5794F','Clay','30% chairs'],['#B4623F','Terracotta','10% accent']],
-buy:[['Textured wool rug in rust and sand','$$','Jute rug with a terracotta border'],['Clay or terracotta pots and vases (odd numbers, 3–5)','$','Plain pots, painted'],['Linen cushions in rust and clay','$','Cotton covers in similar colours'],['Woven pendant shades over the table','$$','One woven shade, two plain ones']],
-light:'Woven or paper pendants, a lamp with a linen shade, and warm 2700 K bulbs everywhere. This style looks wrong under cool light.'},
-{n:'Tonal (one colour, many shades)',idea:'Everything in light, medium and dark versions of one warm taupe. Very calm and grown-up.',
-why:'Using one colour in different strengths is the easiest way to look designed: nothing clashes. Interest comes from texture and the light-to-dark steps, not from bright colour.',
-pal:{wall:'#E6DED3',floor:'#B9A58E',wood:'#8C7663',sofa:'#D4C8B8',chair:'#A8988A',stone:'#D9CFC2',c1:'#8C7A6A',c2:'#C9BBAA',shade:'#EDE6DC',pot:'#BFAE9B',ott:'#8C7A6A',metal:'#5A4D42',rug:['#DDD3C6','#BFB2A2']},
+buy:[['Dining table 220 × 95 cm','$$$','200 cm table'],['Bench 190 cm and 4 chairs','$$','Bench only on one side, any 4 chairs'],['Low TV console finished on all sides, 180 cm','$$','Two low cabinets back to back'],['Corner sofa about 260 cm for the recess','$$$','3-seat sofa and a footstool'],['Round coffee table 80 cm','$','Two stacking stools'],['Reading chair for the window corner','$$','Second-hand armchair']],
+light:'Two woven pendants over the long table, a floor lamp in the recess corner, and a lamp on the console. All 2700 K.',
+b(){dining(2.1,2.4,0,2.2,0.95,0);bench(2.1,1.65,1.9,Sf,0.42);[1.4,2.1,2.8].forEach(x=>chair(x,3.18,Nf));chair(3.5,2.4,Wf);pendant(1.55,2.4);pendant(2.65,2.4);
+single(4.15,1.0,face(4.15,1.0,2.1,2.4));plant(4.5,3.3);
+tvOn(3.25,5.9,Sf,1.8);rug(3.2,7.3,2.6,2.0);sectional(3.15,8.5,2.6,Nf);coffeeR(3.4,7.2,0.4);lamp(4.55,8.65);entry(6.6)}},
+{n:'5. Fireside chairs, long table, facing sofas',fit:OK,pal:P.classic,
+idea:'Two armchairs angle toward the fire. The dining table runs lengthways down the middle. At the deep end, two sofas face each other with the TV on the recess wall.',
+why:'Facing sofas are the classic layout for conversation: everyone sees everyone. Running the table lengthways follows the shape of the room and keeps the walks wide.',
+t:'Both sofas see the TV from the side, so it suits talking more than long film nights.',
+sw:[['#E3DED6','Greige','60% walls'],['#8A6B52','Mid-brown wood','30% wood'],['#CFC7BB','Stone','30% fabrics'],['#3E4D63','Navy','10% accent']],
+buy:[['Two matching sofas, about 200 cm each','$$$','One sofa plus two armchairs opposite'],['Two fireside armchairs and a side table','$$','Second-hand pair, re-covered'],['Dining table 180 × 90 cm and 6 chairs','$$$','Second-hand table'],['Sideboard 160 cm beside the table','$$','Painted flat-pack sideboard'],['Narrow coffee table 60 × 110 cm','$','Two small benches'],['TV unit 160 cm for the recess wall','$','Wall bracket and a shelf']],
+light:'Two pendants over the table, matching lamps on the sideboard, and a floor lamp between the fireside chairs.',
+b(){{const[a,b]=fpAt(1.6,0.95);single(a,b,face(a,b,FM[0],FM[1]))}{const[a,b]=fpAt(2.3,-0.45);single(a,b,face(a,b,FM[0],FM[1]))}sideT(...fpAt(2.0,0.25));lamp(...fpAt(2.6,0.9));
+dining(2.6,4.4,Ef,1.8,0.9,3);pendant(2.6,3.95);pendant(2.6,4.85);cab(4.62,4.4,Wf,1.6);
+rug(3.1,6.9,2.8,2.2);sofa(2.0,6.9,2.0,Ef);sofa(4.2,6.9,2.0,Wf);coffee(3.1,6.9,0.6,1.1);tvOn(3.1,DEP-0.21,Nf,1.6);entry(6.0)}},
+{n:'6. Home-office corner',fit:OK,pal:P.tonal,
+idea:'A real desk in the window corner, with daylight from the side. A sofa and armchair face a TV on the fireplace wall. A round table for six sits at the deep end.',
+why:'Daylight from the side is best for screen work: no glare on the screen and no squinting at a bright window. The desk gets the best light; the table and sofa still get plenty.',
+t:'Work things are on show in the living room, so the desk needs a closed drawer or box for clutter.',
 sw:[['#E6DED3','Light taupe','60% walls'],['#D4C8B8','Mid taupe','30% fabrics'],['#8C7663','Dark taupe wood','30% wood'],['#5A4D42','Deep taupe','10% accent']],
-buy:[['Bouclé or textured throw and cushions in taupe shades','$','Knitted throw, same colour family'],['Taupe linen curtains','$$','Ready-made curtains in a close shade'],['Matching taupe rug, high texture','$$','Flat-weave in a close shade'],['Dark wood side tables','$$','Paint simple tables in the darkest shade']],
-light:'Warm table lamps with fabric shades in the same taupe, and a dimmer on the ceiling light. Low light makes tonal rooms glow.'},
-{n:'Soft industrial',idea:'Light concrete grey walls, smoked oak, black steel and cognac leather.',
-why:'Contrast between hard materials (metal, concrete look) and soft ones (leather, wool) gives a strong, practical look that hides wear. Keeping walls light stops it feeling cold.',
-pal:{wall:'#D9D7D2',floor:'#8C7A68',wood:'#5E4B3C',sofa:'#8F8D88',chair:'#8E5A35',stone:'#A9A7A2',c1:'#B8865A',c2:'#D7D3CB',shade:'#2E2E2E',pot:'#7F7C77',ott:'#6B4A32',metal:'#1F1F1F',rug:['#C9C6BF','#8D8A84']},
-sw:[['#D9D7D2','Concrete grey','60% walls'],['#5E4B3C','Smoked oak','30% wood'],['#8F8D88','Charcoal fabric','30% fabrics'],['#8E5A35','Cognac leather','10% accent']],
-buy:[['Black steel and wood open shelving, fixed to the wall','$$','Plain metal shelving units'],['Cognac leather pouf or armchair cover','$$','Faux-leather pouf'],['Black metal pendants over the table','$$','Black fabric cord pendants with bare bulbs'],['Grey wool rug with a subtle pattern','$$','Flat-weave grey rug']],
-light:'Black metal pendants, a black tripod floor lamp, and warm filament-style bulbs (2200–2700 K) so the grey does not feel cold.'},
-{n:'Blue and sand',idea:'Soft white walls, sandy wood and linen, with navy and mid-blue for contrast.',
-why:'Blue and sand are near-opposites on the colour wheel, so they make each other look richer. Blue also calms a busy family room.',
-pal:{wall:'#EEF0EE',floor:'#CDB290',wood:'#C9A97E',sofa:'#E4DED2',chair:'#8FA4B8',stone:'#E5E2DB',c1:'#2F4E6E',c2:'#D9C29E',shade:'#F2EFE8',pot:'#6F8BA6',ott:'#2F4E6E',metal:'#3A3A3A',rug:['#E6E1D6','#6F8BA6']},
+buy:[['Desk 140 × 70 cm and a good desk chair','$$','Wall-mounted fold-down desk'],['3-seat sofa 220 cm','$$','2-seat sofa'],['Armchair','$$','Second-hand armchair'],['Round table 120 cm and 6 chairs','$$','Second-hand round table'],['Bookcase 180 cm','$','Flat-pack, screwed to the wall'],['Low TV unit 130 cm','$','Wall bracket and a shelf']],
+light:'Desk lamp with a warm bulb, a pendant over the round table, a floor lamp by the armchair, and a dimmer on the ceiling light.',
+b(){desk(4.5,1.3,Wf,1.4);chair(3.85,1.3,Ef);tvOn(2.0,0.21,Sf,1.3);rug(2.4,2.6,2.6,2.0);sofa(2.2,3.6,2.2,Nf);coffee(2.2,2.5,1.1,0.6);single(3.75,2.65,Wf);
+roundDining(3.1,7.2,0.6,6);shelf(4.67,5.2,Wf,1.8,2.0);plant(1.5,7.85,0.9);entry(5.8)}},
+{n:'7. Library wall and fireside sofa',fit:OK,pal:P.dark,
+idea:'Five metres of shelving along the long right wall. A deep sofa and armchair face the fireplace, painted dark around it. No TV; a reading chair sits in the recess.',
+why:'One long built-in wall gives a lot of storage in little depth (35 cm) and makes the long room look intentional. The dark wall pulls the eye to the fire.',
+t:'No TV in the living room. Built-in shelving is the costliest single item here.',
+sw:[['#ECE7DE','Warm white','60% walls'],['#2F3F3E','Deep green-grey','fireplace wall'],['#7A5338','Dark wood','30% wood'],['#C9A46A','Brass','10% accent']],
+buy:[['Shelving across 5 m of the right wall, fixed to the wall','$$$','Flat-pack bookcases side by side, with a painted trim'],['Deep 3-seat sofa 220 cm','$$$','Second-hand sofa with new cushions'],['Armchair','$$','Second-hand'],['Round coffee table 80 cm','$','Stool or tray table'],['Dining table 180 × 90 cm and 6 chairs','$$$','Second-hand'],['Paint for the fireplace wall (check heat rules)','$','Already the cheap option']],
+light:'Picture lights or LED strips on the shelves, brass wall lights by the fireplace, pendants over the table. Dark walls need lamps on earlier in the day.',
+b(){shelf(4.67,5.6,Wf,5.0,2.4);rug(...fpAt(2.0,0),2.6,2.0,FPA);sofa(...fpAt(3.0,0),2.2,FPA+Math.PI);coffeeR(...fpAt(1.85,0),0.4);{const[a,b]=fpAt(1.9,1.35);single(a,b,face(a,b,FM[0],FM[1]))}
+dining(2.4,6.3,Ef,1.8,0.9,3);pendant(2.4,5.85);pendant(2.4,6.75);single(3.95,8.45,face(3.95,8.45,3.0,7.0));lamp(4.55,8.75);entry(4.6)}},
+{n:'8. Built for hosting',fit:TI,pal:P.blue,
+idea:'A large corner sofa faces the fireplace wall, and a long table seats 10 down the middle, with a buffet beside it.',
+why:'The most seats the room can hold: about 7 on the sofa and poufs, and 10 at the table. The table stays close to the kitchen and the buffet holds serving dishes.',
+t:'Big pieces leave less open floor day to day; an extendable table helps.',
 sw:[['#EEF0EE','Soft white','60% walls'],['#C9A97E','Sand wood','30% wood'],['#E4DED2','Linen','30% fabrics'],['#2F4E6E','Navy','10% accent']],
-buy:[['Rug with a blue border or stripe','$$','Washable rug in blue and cream'],['Blue covers for the two singles','$$','Blue throws over the singles'],['Navy and striped cushions','$','Two plain navy covers'],['Large blue-toned art above the sideboard','$$','Print a photo you took, in a simple frame']],
-light:'Ceramic or glass pendants, a white linen floor lamp, and warm 2700–3000 K bulbs so the blue stays soft.'},
-{n:'Dark fireplace wall',idea:'One deep green-grey wall around the fireplace corner; everything else stays light.',
-why:'A single dark wall at the focal point pulls the eye to the fireplace and makes that corner feel cosy. It sits next to the windows, where light is strongest, so the room does not get gloomy.',
-pal:{feat:'#2F3F3E',wall:'#ECE7DE',floor:'#A57E57',wood:'#7A5338',sofa:'#CFC3B0',chair:'#6E4E3A',stone:'#3A3A38',c1:'#3F5150',c2:'#C9A46A',shade:'#EFE6D6',pot:'#C9A46A',ott:'#3F5150',metal:'#B8975A',rug:['#D9CCB6','#3F5150']},
-sw:[['#ECE7DE','Warm white','60% walls'],['#2F3F3E','Deep green-grey','feature wall'],['#7A5338','Dark wood','30% wood'],['#C9A46A','Brass','10% accent']],
-buy:[['Paint for the fireplace wall (heat-safe near the fireplace)','$','Same, it is already the cheap option'],['Brass picture light or wall lights beside the fireplace','$$','Plug-in brass wall lights with a cord cover'],['Dark green and brass cushions, deep green throw','$','Two cushions only'],['Dark wood sideboard','$$$','Paint your current one in the feature colour']],
-light:'Wall lights or a picture light on the dark wall, dimmable ceiling light, and brass table lamps. Dark walls need lamps switched on earlier in the day.'},
-{n:'Green and natural',idea:'Pale sage walls, natural wood, linen and lots of real plants.',
-why:'Plants and natural materials make a room feel restful (people relax more around nature). A pale sage still reflects plenty of light, so it suits the deep end of the room.',
-pal:{wall:'#E4E6DC',floor:'#C4A27C',wood:'#B58E62',sofa:'#DCD6C7',chair:'#9AA58A',stone:'#DCD8CC',c1:'#6E8460',c2:'#E8DCC4',shade:'#EFEDE3',pot:'#D6CBB6',ott:'#7E8C6E',metal:'#3A3A3A',rug:['#E2DFD2','#9AA58A']},
+buy:[['Corner sofa with chaise, about 260 cm','$$$','3-seat sofa and two poufs'],['Extendable table 180–240 cm and 10 chairs','$$$','6 chairs plus 4 folding chairs stored away'],['Buffet sideboard 200 cm','$$','Two smaller sideboards'],['Two poufs','$','Floor cushions'],['Three pendants over the table','$$','One long linear light'],['Low TV unit 130 cm','$','Wall bracket and shelf']],
+light:'Three pendants on a dimmer over the table, lamps on the buffet, and a floor lamp by the sofa. Dimmers matter most for evenings with guests.',
+b(){rug(2.6,2.6,2.8,2.0);tvOn(2.0,0.21,Sf,1.3);sectional(2.55,3.3,2.6,Nf);coffee(2.95,2.25,0.9,0.55);pouf(4.05,1.7,0.25);pouf(4.05,2.5,0.25,M.c1);lamp(4.5,3.5);
+dining(2.6,6.1,Ef,2.4,1.0,4,true);pendant(2.6,5.4);pendant(2.6,6.1);pendant(2.6,6.8);cab(4.62,6.1,Wf,2.0);entry(5.6)}},
+{n:'9. Guest nook in the recess',fit:OK,pal:P.green,
+idea:'The 80 cm recess becomes a daybed for a guest, behind a curtain. A sofa and two armchairs face each other by the windows, and a round table for six sits in the middle, among plants.',
+why:'Visiting family get a semi-private bed without a sofa bed in the middle of the room. Plants and natural materials make a room feel calmer.',
+t:'The recess curtain is a light separation only; no real privacy or sound blocking.',
 sw:[['#E4E6DC','Pale sage','60% walls'],['#B58E62','Natural wood','30% wood'],['#DCD6C7','Linen','30% fabrics'],['#6E8460','Leaf green','10% accent']],
-buy:[['3–5 large real plants in matching pots (choose for your light)','$$','Smaller plants, grown on; cuttings from friends'],['Sage-green covers for the singles','$$','Sage throws'],['Natural wool or jute rug','$$','Jute rug'],['Plant stand or ledge by the windows','$','Simple wooden stool used as a stand']],
-light:'Paper or rattan pendants, a floor lamp in the plant corner, and warm white bulbs. Keep plants near the windows; the deep end gets too little light for most.',
-extra(){plant(4.5,4.6,1.2);plant(4.5,2.6,0.9)}}
+buy:[['Daybed 200 × 90 cm with storage drawers','$$','Simple single bed with a fitted cover'],['Ceiling curtain track and curtains across the recess','$','Tension rod and ready-made curtains'],['3-seat sofa 220 cm and two armchairs','$$$','Sofa plus two second-hand chairs'],['Round table 120 cm and 6 chairs','$$','Second-hand round table'],['4–5 large plants in matching pots','$$','Smaller plants, grown on'],['Coffee table 60 × 110 cm','$','Two side tables']],
+light:'Rattan pendant over the round table, a reading light by the daybed, a floor lamp by the sofa. Keep most plants near the windows.',
+b(){daybed(3.25,8.55,Nf,2.0);curtain(1.95,8.15,0.5);curtain(4.6,8.15,0.5);
+rug(3.3,2.3,2.8,2.2);sofa(4.4,2.3,2.2,Wf);coffee(3.35,2.3,0.6,1.1);single(2.3,1.75,Ef);single(2.3,2.85,Ef);lamp(4.5,0.6);
+roundDining(2.4,5.6,0.6,6);plant(4.5,4.4,1.1);plant(1.45,7.85,0.9);plant(4.55,7.55);plant(2.55,0.35,0.8);entry(6.6)}},
+{n:'10. Open middle',fit:OK,pal:P.ind,
+idea:'Everything goes to the edges: the table by the kitchen, a sofa along the right wall facing a TV on the left, shelving and a storage bench in the recess. The middle stays empty.',
+why:'Open floor is useful space too: for children playing, exercise, or a standing party. Pushing furniture to the walls also makes the room look its full size.',
+t:'Seats feel far apart; the TV is about 3.8 m from the sofa, so it needs a large screen (about 75").',
+sw:[['#D9D7D2','Concrete grey','60% walls'],['#5E4B3C','Smoked oak','30% wood'],['#8F8D88','Charcoal fabric','30% fabrics'],['#8E5A35','Cognac leather','10% accent']],
+buy:[['Dining table 180 × 90 cm and 6 chairs','$$','Second-hand'],['3-seat sofa 240 cm','$$','200 cm sofa'],['Steel and wood shelving 180 cm, fixed to the wall','$$','Plain metal shelving'],['Storage bench 280 cm for the recess','$$','Two low cabinets with cushions'],['Large TV (about 75") and a 160 cm unit','$$$','Projector and a pull-down screen'],['Round coffee table 70 cm','$','Pouf']],
+light:'Black metal pendants over the table, a tripod floor lamp by the sofa, and warm 2200–2700 K bulbs so the grey does not feel cold.',
+b(){dining(2.3,2.4,Ef,1.8,0.9,3);pendant(2.3,1.95);pendant(2.3,2.85);shelf(4.67,3.9,Wf,1.8,2.2);
+sofa(4.4,6.5,2.4,Wf);coffeeR(3.2,6.5,0.35);tvOn(0.21,6.5,Ef,1.6);lamp(4.55,5.0);bench(3.25,DEP-0.25,2.8,Nf,0.5);plant(4.55,8.0);plant(2.0,8.0,0.8)}}
 ];
-let sty=0;
-function applyStyle(){const st=ST[sty],p=st.pal;Object.keys(p).forEach(k=>{if(k!=='rug'&&M[k])M[k].color.set(p[k])});if(!p.feat)M.feat.color.set(p.wall);
-if(M.rug.map)M.rug.map.dispose();M.rug.map=rugTex(p.rug[0],p.rug[1]);M.rug.needsUpdate=true;
-const $=id=>document.getElementById(id);$('scount').textContent=(sty+1)+' / '+ST.length;$('sname').textContent=st.n;
-$('s_title').textContent='Style '+(sty+1)+': '+st.n;$('s_idea').textContent=st.idea;$('s_why').textContent=st.why;$('s_light').textContent=st.light;
-$('s_pal').replaceChildren(...st.sw.map(([h,nm,role])=>{const sp=document.createElement('span');sp.className='sw';const i=document.createElement('i');i.style.background=h;sp.append(i,nm+' · '+role);return sp}));
-$('s_buy').replaceChildren(...st.buy.map(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.append(td)});return tr}))}
+function applyPal(p){Object.keys(p).forEach(k=>{if(k!=='rug'&&M[k])M[k].color.set(p[k])});M.feat.color.set(p.feat||p.wall);
+if(M.rug.map)M.rug.map.dispose();M.rug.map=rugTex(p.rug[0],p.rug[1]);M.rug.needsUpdate=true}
 let cur=0,dirty=true;
-function show(i){cur=(i+D.length)%D.length;S.remove(F);F=new THREE.Group();S.add(F);plant(4.6,0.35);D[cur].b();if(ST[sty].extra)ST[sty].extra();applyStyle();const d=D[cur];
-document.getElementById('count').textContent=(cur+1)+' / '+D.length;document.getElementById('name').textContent=d.n;
-document.getElementById('idea').textContent=d.idea;document.getElementById('pr').textContent=d.p;document.getElementById('tr').textContent=d.t;
-const f=document.getElementById('fit');f.textContent=d.fit===OK?'Fits well':'Tight';f.style.background=d.fit===OK?'var(--ok-bg)':'var(--warn-bg)';f.style.color=d.fit===OK?'var(--ok-text)':'var(--warn-text)';
-history.replaceState(null,'','#'+(cur+1)+'-'+(sty+1));dirty=true}
-function setStyle(i){sty=(i+ST.length)%ST.length;show(cur)}
-const T=new THREE.Vector3(2.4,0.7,4.5);let th=0.75,ph=0.95,r=12;
+function show(i){cur=(i+D.length)%D.length;S.remove(F);F=new THREE.Group();S.add(F);const d=D[cur];d.b();applyPal(d.pal);
+const $=id=>document.getElementById(id);
+$('count').textContent=(cur+1)+' / '+D.length;$('name').textContent=d.n;$('idea').textContent=d.idea;$('why').textContent=d.why;$('tr').textContent=d.t;$('light').textContent=d.light;
+const f=$('fit');f.textContent=d.fit===OK?'Fits well':'Tight';f.style.background=d.fit===OK?'var(--ok-bg)':'var(--warn-bg)';f.style.color=d.fit===OK?'var(--ok-text)':'var(--warn-text)';
+$('pal').replaceChildren(...d.sw.map(([h,nm,role])=>{const sp=document.createElement('span');sp.className='sw';const c=document.createElement('i');c.style.background=h;sp.append(c,nm+' · '+role);return sp}));
+$('buy').replaceChildren(...d.buy.map(r=>{const tr=document.createElement('tr');r.forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.append(td)});return tr}));
+history.replaceState(null,'','#'+(cur+1));dirty=true}
+const T=new THREE.Vector3(1.6,0.7,4.5);let th=0.75,ph=0.95,r=13;
 function cam(){C.position.set(T.x+r*Math.sin(ph)*Math.sin(th),T.y+r*Math.cos(ph),T.z+r*Math.sin(ph)*Math.cos(th));C.lookAt(T);dirty=true}
 function size(){const w=W.clientWidth,h=W.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();dirty=true}
 new ResizeObserver(size).observe(W);size();
-const pts=new Map();let pinch=0;
+const pts=new Map();
 W.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});W.setPointerCapture(e.pointerId)});
 W.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
 if(pts.size===2){const o=[...pts.entries()].find(([k])=>k!==e.pointerId)[1];const d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(e.clientX-o.x,e.clientY-o.y);if(d0>0){r=Math.min(20,Math.max(4,r*d0/d1));cam()}}
@@ -265,12 +304,10 @@ pts.set(e.pointerId,{x:e.clientX,y:e.clientY})});
 W.addEventListener('wheel',e=>{e.preventDefault();r=Math.min(20,Math.max(4,r*(1+e.deltaY*0.001)));cam()},{passive:false});
 document.getElementById('prev').onclick=()=>show(cur-1);
 document.getElementById('next').onclick=()=>show(cur+1);
-document.getElementById('sprev').onclick=()=>setStyle(sty-1);
-document.getElementById('snext').onclick=()=>setStyle(sty+1);
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
-document.getElementById('bTop').onclick=()=>{th=0;ph=0.02;r=14;cam()};
-document.getElementById('bReset').onclick=()=>{th=0.75;ph=0.95;r=12;cam()};
-const [hl,hs]=location.hash.slice(1).split('-').map(v=>parseInt(v,10));if(hs>=1&&hs<=ST.length)sty=hs-1;show(hl>=1&&hl<=D.length?hl-1:0);cam();
+document.getElementById('bTop').onclick=()=>{th=0;ph=0.02;r=15;cam()};
+document.getElementById('bReset').onclick=()=>{th=0.75;ph=0.95;r=13;cam()};
+const start=parseInt(location.hash.slice(1),10);show(start>=1&&start<=D.length?start-1:0);cam();
 (function loop(){if(dirty){R.render(S,C);dirty=false}requestAnimationFrame(loop)})();
 </script>
 </body>
